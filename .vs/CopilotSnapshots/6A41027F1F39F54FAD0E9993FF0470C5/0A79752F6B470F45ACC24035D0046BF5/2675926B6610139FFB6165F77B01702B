@@ -1,0 +1,69 @@
+﻿@model AppWebReservaciones.Models.ViewModels.CreateReservationViewModel
+@{
+    ViewData["Title"] = "Nueva Reservación";
+}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Nueva Reservación</h2>
+        @if(TempData["ApiError"] != null){
+            <div class="alert alert-danger">@TempData["ApiError"]</div>
+        }
+        @* Show model validation summary (errors added via ModelState.AddModelError) *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @Html.ValidationSummary(false)
+            </div>
+        }
+        <form asp-action="Save" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label asp-for="CedulaCliente" class="form-label">Cédula del Cliente</label>
+                <input asp-for="CedulaCliente" class="form-control" />
+                <span asp-validation-for="CedulaCliente" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Package_id" class="form-label">Paquete</label>
+                <select asp-for="Package_id" class="form-select">
+                    <option value="">Seleccione...</option>
+                    @foreach(var p in Model?.Paquetes ?? new List<AppWebReservaciones.Models.Dtos.PackageDto>()){
+                        <option value="@p.Package_id">@p.Name - @p.BasePrice</option>
+                    }
+                </select>
+                <span asp-validation-for="Package_id" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckIn" class="form-label">Fecha Check-in</label>
+                <input asp-for="CheckIn" class="form-control" type="date" />
+                <span asp-validation-for="CheckIn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nights" class="form-label">Noches</label>
+                <input asp-for="Nights" class="form-control" type="number" />
+                <span asp-validation-for="Nights" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PaymentMethod" class="form-label">Método de Pago</label>
+                <input asp-for="PaymentMethod" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckNumber" class="form-label">Número de Cheque</label>
+                <input asp-for="CheckNumber" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BankName" class="form-label">Banco</label>
+                <input asp-for="BankName" class="form-control" />
+            </div>
+
+            <button class="btn btn-primary">Guardar Reservación</button>
+            <a class="btn btn-secondary ms-2" href="@Url.Action("Index")">Cancelar</a>
+        </form>
+    </div>
+</div>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

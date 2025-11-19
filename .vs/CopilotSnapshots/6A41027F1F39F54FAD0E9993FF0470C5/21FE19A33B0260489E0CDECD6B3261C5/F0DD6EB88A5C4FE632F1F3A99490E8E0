@@ -1,0 +1,208 @@
+﻿using AppWebMercantes.Models;
+using AppWebReservaciones.Models.Dtos;
+using AppWebReservaciones.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+
+namespace AppWebReservaciones.Controllers
+{
+    public class ReservacionesController : Controller
+    {
+        private ReservacionesAPI api;
+        private HttpClient client;
+
+        public ReservacionesController()
+        {
+            api = new ReservacionesAPI();
+            client = api.Iniciar();
+        }
+
+        public async Task<IActionResult> Index(string buscar)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+            List<ReservationDto> lista = new List<ReservationDto>();
+            HttpResponseMessage response;
+
+            if (string.IsNullOrWhiteSpace(buscar))
+            {
+                response = await client.GetAsync("/api/reservaciones/list");
+            }
+            else
+            {
+                var q = Uri.EscapeDataString(buscar);
+                response = await client.GetAsync($"/api/reservaciones/search/descrip?pNombre={q}");
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                lista = JsonConvert.DeserializeObject<List<ReservationDto>>(resultado);
+            }
+
+            return View(lista);
+        }
+
+        [HttpGet]
+        public IActionResult Save()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Save(CreateReservationViewModel vm)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            // Map viewmodel to DTO
+            var dto = new ReservationDto
+            {
+                Reservation_Id = vm.Reservation_Id,
+                Client_Id = vm.Client_Id,
+                Package_Id = vm.Package_Id,
+                Date = vm.Date,
+                Amount = vm.Amount
+            };
+
+            var res = await client.PostAsJsonAsync("/api/reservaciones/create", dto);
+
+            if (res.IsSuccessStatusCode)
+                return RedirectToAction("Index");
+
+            return View(vm);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ReservationDto reserv = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ReservationDto>>(resultado);
+                    reserv = list?.FirstOrDefault();
+                }
+                else
+                {
+                    reserv = JsonConvert.DeserializeObject<ReservationDto>(resultado);
+                }
+            }
+
+            return View(reserv);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(ReservationDto temp)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            var res = await client.PutAsJsonAsync($"/api/reservaciones/update/{temp.Reservation_Id}", temp);
+            if (res.IsSuccessStatusCode)
+                return RedirectToAction("Index");
+
+            return View(temp);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ReservationDto reserv = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ReservationDto>>(resultado);
+                    reserv = list?.FirstOrDefault();
+                }
+                else
+                {
+                    reserv = JsonConvert.DeserializeObject<ReservationDto>(resultado);
+                }
+            }
+
+            return View(reserv);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            HttpResponseMessage response = await client.DeleteAsync($"/api/reservaciones/delete/{id}");
+            if (response.IsSuccessStatusCode)
+                return RedirectToAction("Index");
+
+            return NotFound();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ReservationDto reserv = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ReservationDto>>(resultado);
+                    reserv = list?.FirstOrDefault();
+                }
+                else
+                {
+                    reserv = JsonConvert.DeserializeObject<ReservationDto>(resultado);
+                }
+            }
+
+            return View(reserv);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Invoice(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            // The API returns an invoice; assume it's JSON string or object
+            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/invoice/{id}");
+            if (!response.IsSuccessStatusCode) return NotFound();
+
+            var content = await response.Content.ReadAsStringAsync();
+            // Return content to view (could be parsed as needed)
+            ViewBag.Invoice = content;
+            return View();
+        }
+
+        private AuthenticationHeaderValue AutorizacionToken()
+        {
+            var token = HttpContext.Session.GetString("token");
+            AuthenticationHeaderValue autorizacion = null;
+            if (token != null)
+            {
+                if (token.Length >= 0)
+                {
+                    autorizacion = new AuthenticationHeaderValue("Bearer", token);
+                }
+            }
+            return autorizacion;
+        }
+    }
+}

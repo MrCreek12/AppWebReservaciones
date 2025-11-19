@@ -1,0 +1,201 @@
+﻿using AppWebReservaciones.Models.ViewModels;
+using AppWebReservaciones.Services;
+using AppWebReservaciones.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
+using Newtonsoft.Json.Linq;
+using System.Net.Http.Headers;
+
+namespace AppWebReservaciones.Controllers
+{
+    public class AuthController : Controller
+    {
+        private readonly IAuthService _authService;
+
+        public AuthController(IAuthService authService)
+        {
+            _authService = authService;
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View(new LoginViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel vm)
+        {
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            var token = await _authService.LoginAsync(vm.Username, vm.Password);
+            if (string.IsNullOrEmpty(token))
+            {
+                ModelState.AddModelError(string.Empty, "Usuario o contraseña inválidos");
+                return View(vm);
+            }
+
+            // Guardar token en cookie segura (para APIs u otros usos)
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = DateTimeOffset.UtcNow.AddHours(8)
+            };
+            Response.Cookies.Append("JWToken", token, cookieOptions);
+
+            // También guardar en sesión para compatibilidad con otros controladores
+            HttpContext.Session.SetString("token", token);
+            HttpContext.Session.SetString("JWToken", token);
+
+            // Try to extract user id from JWT and store in session/claims
+            string? userIdValue = null;
+            try
+            {
+                // Decode JWT payload without external packages
+                var parts = token.Split('.');
+                if (parts.Length >= 2)
+                {
+                    string payload = parts[1];
+                    // base64url to base64
+                    payload = payload.PadRight(payload.Length + (4 - payload.Length % 4) % 4, '=');
+                    payload = payload.Replace('-', '+').Replace('_', '/');
+                    var bytes = System.Convert.FromBase64String(payload);
+                    var json = System.Text.Encoding.UTF8.GetString(bytes);
+                    var obj = JObject.Parse(json);
+                    // common claim names
+                    var possible = new[] { "userid", "user_id", "id", ClaimTypes.NameIdentifier, "sub" };
+                    foreach (var p in possible)
+                    {
+                        if (obj[p] != null)
+                        {
+                            userIdValue = obj[p].ToString();
+                            break;
+                        }
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(userIdValue))
+                    {
+                        HttpContext.Session.SetString("user_id", userIdValue);
+                    }
+                }
+            }
+            catch
+            {
+                // ignore parse errors - not critical
+            }
+
+            // If user id not found in token, try to retrieve from security API
+            if (string.IsNullOrWhiteSpace(userIdValue))
+            {
+                try
+                {
+                    var secApi = new SecurityAPI();
+                    var client = secApi.Iniciar();
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                    // Try common endpoints
+                    var endpoints = new[] { 
+                        "/api/auth/me",
+                        "/api/users/me",
+                        $"/api/users/byusername/{Uri.EscapeDataString(vm.Username)}",
+                        $"/api/users/getbyusername/{Uri.EscapeDataString(vm.Username)}",
+                        $"/api/users/get/{Uri.EscapeDataString(vm.Username)}"
+                    };
+
+                    foreach (var ep in endpoints)
+                    {
+                        try
+                        {
+                            var resp = await client.GetAsync(ep);
+                            if (!resp.IsSuccessStatusCode) continue;
+                            var txt = await resp.Content.ReadAsStringAsync();
+                            if (string.IsNullOrWhiteSpace(txt)) continue;
+                            var obj = JObject.Parse(txt);
+                            // try numeric id fields
+                            var candidates = new[] { "user_id", "User_id", "id", "UserId", "User_ID" };
+                            foreach (var c in candidates)
+                            {
+                                if (obj[c] != null)
+                                {
+                                    userIdValue = obj[c].ToString();
+                                    break;
+                                }
+                            }
+
+                            // sometimes wrapped: { data: { user_id: 1 } }
+                            if (userIdValue == null && obj["data"] != null && obj["data"].Type == JTokenType.Object)
+                            {
+                                var data = (JObject)obj["data"];
+                                foreach (var c in candidates)
+                                {
+                                    if (data[c] != null)
+                                    {
+                                        userIdValue = data[c].ToString();
+                                        break;
+                                    }
+                                }
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(userIdValue))
+                            {
+                                HttpContext.Session.SetString("user_id", userIdValue);
+                                break;
+                            }
+                        }
+                        catch { /* ignore and try next */ }
+                    }
+                }
+                catch { /* ignore */ }
+            }
+
+            // Crear claims y principal para autenticación de la aplicación (cookie)
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, vm.Username),
+                new Claim("jwt", token)
+            };
+
+            if (!string.IsNullOrWhiteSpace(userIdValue))
+            {
+                claims.Add(new Claim("userid", userIdValue));
+            }
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = true,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
+            };
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProperties);
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            // Eliminar cookie y sesión
+            Response.Cookies.Delete("JWToken");
+            HttpContext.Session.Remove("token");
+            HttpContext.Session.Remove("JWToken");
+            HttpContext.Session.Remove("user_id");
+            HttpContext.Session.Clear();
+
+            // Sign out cookie authentication
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Index", "Home");
+        }
+    }
+}

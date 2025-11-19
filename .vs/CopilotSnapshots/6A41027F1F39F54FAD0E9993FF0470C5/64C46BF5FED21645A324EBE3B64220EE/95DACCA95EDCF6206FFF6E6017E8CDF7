@@ -1,0 +1,30 @@
+﻿@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+<h2>Editar Cliente</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Client_id" />
+    <div class="mb-3">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

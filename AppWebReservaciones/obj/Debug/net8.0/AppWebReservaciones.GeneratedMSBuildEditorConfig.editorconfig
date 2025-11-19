@@ -1,0 +1,105 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = AppWebReservaciones
+build_property.RootNamespace = AppWebReservaciones
+build_property.ProjectDir = C:\Users\Usuario\OneDrive - Universidad de Costa Rica\Escritorio\PRACTICA EXAMEN FINAL\AppWebReservaciones\AppWebReservaciones\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Usuario\OneDrive - Universidad de Costa Rica\Escritorio\PRACTICA EXAMEN FINAL\AppWebReservaciones\AppWebReservaciones
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Auth/DebugUserInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxEZWJ1Z1VzZXJJbmZvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Clientes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Clientes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Clientes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Clientes/Save.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcU2F2ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Paquetes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFxdWV0ZXNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Paquetes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFxdWV0ZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Paquetes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFxdWV0ZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Paquetes/Save.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFxdWV0ZXNcU2F2ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Reservaciones/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Reservaciones/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Reservaciones/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Reservaciones/Save.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YWNpb25lc1xTYXZlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usuario/OneDrive - Universidad de Costa Rica/Escritorio/PRACTICA EXAMEN FINAL/AppWebReservaciones/AppWebReservaciones/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-gmd7aclmef

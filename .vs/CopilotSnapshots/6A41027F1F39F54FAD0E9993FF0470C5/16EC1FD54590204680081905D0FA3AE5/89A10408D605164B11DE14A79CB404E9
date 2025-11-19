@@ -1,0 +1,202 @@
+﻿using AppWebMercantes.Models;
+using AppWebReservaciones.Models.Dtos;
+using AppWebReservaciones.Models.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+
+namespace AppWebReservaciones.Controllers
+{
+    public class ClientesController : Controller
+    {
+        private ReservacionesAPI api;
+        private HttpClient client;
+
+        public ClientesController()
+        {
+            api = new ReservacionesAPI();
+            client = api.Iniciar();
+        }
+
+        public async Task<IActionResult> Index(string buscar)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+            List<ClientDto> lista = new List<ClientDto>();
+            HttpResponseMessage response;
+
+            if (string.IsNullOrWhiteSpace(buscar))
+            {
+                response = await client.GetAsync("/api/clientes/list");
+            }
+            else
+            {
+                var q = Uri.EscapeDataString(buscar);
+                response = await client.GetAsync($"/api/clientes/search?pNombre={q}");
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                lista = JsonConvert.DeserializeObject<List<ClientDto>>(resultado);
+            }
+
+            return View(lista);
+        }
+
+        [HttpGet]
+        public IActionResult Save()
+        {
+            // return view model for create
+            return View(new CreateClientViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Save(CreateClientViewModel vm)
+        {
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            var temp = new ClientDto
+            {
+                Cedula = vm.Cedula,
+                Name = vm.Name,
+                Phone = vm.Phone,
+                Email = vm.Email,
+                Address = vm.Address
+            };
+
+            var res = await client.PostAsJsonAsync("/api/clientes/create", temp);
+
+            if (res.IsSuccessStatusCode)
+            {
+                TempData["Message"] = "Cliente creado correctamente.";
+                return RedirectToAction("Index");
+            }
+
+            // read possible error message
+            var content = await res.Content.ReadAsStringAsync();
+            ModelState.AddModelError(string.Empty, "No se pudo crear el cliente. " + content);
+            return View(vm);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ClientDto cliente = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/clientes/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ClientDto>>(resultado);
+                    cliente = list?.FirstOrDefault();
+                }
+                else
+                {
+                    cliente = JsonConvert.DeserializeObject<ClientDto>(resultado);
+                }
+            }
+
+            return View(cliente);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(ClientDto temp)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            var res = await client.PutAsJsonAsync($"/api/clientes/update/{temp.Client_id}", temp);
+            if (res.IsSuccessStatusCode)
+                return RedirectToAction("Index");
+
+            return View(temp);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ClientDto cliente = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/clientes/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ClientDto>>(resultado);
+                    cliente = list?.FirstOrDefault();
+                }
+                else
+                {
+                    cliente = JsonConvert.DeserializeObject<ClientDto>(resultado);
+                }
+            }
+
+            return View(cliente);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            HttpResponseMessage response = await client.DeleteAsync($"/api/clientes/delete/{id}");
+            if (response.IsSuccessStatusCode)
+                return RedirectToAction("Index");
+
+            return NotFound();
+        }
+
+        private AuthenticationHeaderValue AutorizacionToken()
+        {
+            var token = HttpContext.Session.GetString("token");
+            AuthenticationHeaderValue autorizacion = null;
+            if (token != null)
+            {
+                if (token.Length >= 0)
+                {
+                    autorizacion = new AuthenticationHeaderValue("Bearer", token);
+                }
+            }
+            return autorizacion;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            ClientDto cliente = null;
+            HttpResponseMessage response = await client.GetAsync($"/api/clientes/get/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var resultado = await response.Content.ReadAsStringAsync();
+                var trimmed = resultado.TrimStart();
+                if (trimmed.StartsWith("["))
+                {
+                    var list = JsonConvert.DeserializeObject<List<ClientDto>>(resultado);
+                    cliente = list?.FirstOrDefault();
+                }
+                else
+                {
+                    cliente = JsonConvert.DeserializeObject<ClientDto>(resultado);
+                }
+            }
+
+            return View(cliente);
+        }
+    }
+}

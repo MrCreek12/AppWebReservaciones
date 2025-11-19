@@ -1,0 +1,25 @@
+﻿@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Detalle Cliente";
+}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Detalle Cliente</h2>
+        <dl class="row">
+            <dt class="col-sm-3">Cedula</dt>
+            <dd class="col-sm-9">@Model.Cedula</dd>
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Telefono</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">Direccion</dt>
+            <dd class="col-sm-9">@Model.Address</dd>
+        </dl>
+        <p>
+            <a class="btn btn-secondary" href="@Url.Action("Index")">Volver</a>
+            <a class="btn btn-warning ms-2" href="@Url.Action("Edit", new { id = Model.Client_id })">Editar</a>
+        </p>
+    </div>
+</div>

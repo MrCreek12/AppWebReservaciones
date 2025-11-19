@@ -1,0 +1,34 @@
+﻿@model List<AppWebReservaciones.Models.Dtos.ClientDto>
+@{
+    ViewData["Title"] = "Clientes";
+}
+<h2>Clientes</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Save")">Nuevo Cliente</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cedula</th>
+            <th>Nombre</th>
+            <th>Telefono</th>
+            <th>Email</th>
+            <th>Direccion</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var c in Model ?? new List<AppWebReservaciones.Models.Dtos.ClientDto>()){
+            <tr>
+                <td>@c.Cedula</td>
+                <td>@c.Name</td>
+                <td>@c.Phone</td>
+                <td>@c.Email</td>
+                <td>@c.Address</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = c.Client_id })">Detalles</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = c.Client_id })">Editar</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = c.Client_id })">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

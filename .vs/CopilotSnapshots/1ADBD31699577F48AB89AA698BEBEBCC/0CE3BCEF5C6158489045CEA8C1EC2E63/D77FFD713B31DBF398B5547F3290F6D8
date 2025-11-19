@@ -1,0 +1,27 @@
+﻿using System;
+using System.Net.Http;
+using Microsoft.Extensions.Configuration;
+
+namespace AppWebReservaciones.Models
+{
+    public class ReservacionesAPI
+    {
+        private readonly string _baseUrl;
+
+        public ReservacionesAPI(IConfiguration configuration)
+        {
+            // Lee la URL base de appsettings.json bajo la sección ApiSettings:BaseUrl
+            _baseUrl = configuration["ApiSettings:BaseUrl"] ?? throw new ArgumentException("ApiSettings:BaseUrl not configured in appsettings.json");
+        }
+
+        public HttpClient Iniciar()
+        {
+            var client = new HttpClient
+            {
+                BaseAddress = new Uri(_baseUrl)
+            };
+
+            return client;
+        }
+    }
+}

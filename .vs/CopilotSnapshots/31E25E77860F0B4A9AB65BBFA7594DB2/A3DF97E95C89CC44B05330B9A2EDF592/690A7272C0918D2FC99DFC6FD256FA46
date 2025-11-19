@@ -1,0 +1,142 @@
+﻿@model AppWebReservaciones.Models.ViewModels.CreateReservationViewModel
+@{
+    ViewData["Title"] = "Nueva Reservación";
+}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Nueva Reservación</h2>
+        @if(TempData["ApiError"] != null){
+            <div class="alert alert-danger">@TempData["ApiError"]</div>
+        }
+        @if(TempData["LastPayload"] != null){
+            <div class="mb-3">
+                <h6>Debug: Último payload enviado</h6>
+                <pre style="max-height:200px; overflow:auto; background:#f8f9fa; padding:10px;">@TempData["LastPayload"]</pre>
+            </div>
+        }
+        @* Show model validation summary (errors added via ModelState.AddModelError) *@
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @Html.ValidationSummary(false)
+            </div>
+        }
+        <form asp-action="Save" method="post" id="reservationForm">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label asp-for="CedulaCliente" class="form-label">Cédula del Cliente</label>
+                <input asp-for="CedulaCliente" class="form-control" />
+                <span asp-validation-for="CedulaCliente" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Package_id" class="form-label">Paquete</label>
+                <select asp-for="Package_id" class="form-select">
+                    <option value="">Seleccione...</option>
+                    @foreach(var p in Model?.Paquetes ?? new List<AppWebReservaciones.Models.Dtos.PackageDto>()){
+                        <option value="@p.Package_id">@p.Name - @p.BasePrice</option>
+                    }
+                </select>
+                <span asp-validation-for="Package_id" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckIn" class="form-label">Fecha Check-in</label>
+                <input asp-for="CheckIn" class="form-control" type="date" />
+                <span asp-validation-for="CheckIn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nights" class="form-label">Noches</label>
+                <input asp-for="Nights" class="form-control" type="number" />
+                <span asp-validation-for="Nights" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PaymentMethod" class="form-label">Método de Pago</label>
+                <input asp-for="PaymentMethod" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckNumber" class="form-label">Número de Cheque</label>
+                <input asp-for="CheckNumber" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BankName" class="form-label">Banco</label>
+                <input asp-for="BankName" class="form-control" />
+            </div>
+
+            <button class="btn btn-primary">Guardar Reservación</button>
+            <a class="btn btn-secondary ms-2" href="@Url.Action("Index")">Cancelar</a>
+        </form>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Información de depuración (cliente)</h5>
+                <p><strong>Autenticado:</strong> @User?.Identity?.IsAuthenticated</p>
+                <p><strong>Nombre usuario (User.Identity.Name):</strong> @(User?.Identity?.Name ?? "(sin nombre)")</p>
+                <p><strong>Claim 'userid' (User claims):</strong>
+                    @{
+                        var claimUser = User?.FindFirst("userid")?.Value;
+                    }
+                    @(claimUser ?? "(no disponible)")
+                </p>
+                <p><strong>Cookie 'JWToken':</strong> @(Request.Cookies["JWToken"] ?? "(no existe)")</p>
+                <p><strong>Session 'token':</strong> @(HttpContext.Session.GetString("token") ?? "(no existe)")</p>
+                <p><strong>Session 'user_id':</strong> @(HttpContext.Session.GetString("user_id") ?? "(no existe)")</p>
+                <p><strong>ViewBag.ApiRaw:</strong></p>
+                <pre style="max-height:150px; overflow:auto; background:#f1f1f1; padding:8px;">@((ViewBag.ApiRaw ?? "(null)").ToString())</pre>
+
+                <h6>Claims completos</h6>
+                <ul>
+                    @foreach(var c in User?.Claims ?? Enumerable.Empty<System.Security.Claims.Claim>()){
+                        <li>@c.Type: @c.Value</li>
+                    }
+                </ul>
+
+                <h6>Consola de depuración del navegador</h6>
+                <pre id="debugConsole" style="max-height:200px; overflow:auto; background:#000; color:#0f0; padding:10px;"></pre>
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        (function(){
+            var form = document.getElementById('reservationForm');
+            var dbg = document.getElementById('debugConsole');
+            function append(msg){
+                if(dbg) dbg.textContent = (dbg.textContent || '') + '\n' + msg;
+                console.log(msg);
+            }
+
+            // Print cookies and local session info on load
+            append('document.cookie: ' + (document.cookie || '(no cookies)'));
+            try{
+                var jw = (document.cookie.match(/(^|; )JWToken=([^;]+)/) || [])[2] || '(no JWToken cookie)';
+                append('JWToken cookie: ' + jw);
+            }catch(e){ append('error reading JWToken cookie: ' + e.message); }
+
+            // show form submit payload in console and debug pane
+            if(form){
+                form.addEventListener('submit', function(e){
+                    try{
+                        var fd = new FormData(form);
+                        var obj = {};
+                        fd.forEach(function(value, key){ obj[key] = value; });
+                        append('Form submit payload: ' + JSON.stringify(obj, null, 2));
+                    }catch(err){ append('Error serializing form: ' + err.message); }
+                });
+            }
+
+            // Expose a manual debug function in case you want to call from console
+            window.appDebug = function(){
+                append('Manual debug call - cookies: ' + document.cookie);
+                append('Location: ' + location.href);
+            };
+        })();
+    </script>
+}

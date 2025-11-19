@@ -1,0 +1,50 @@
+@model List<AppWebReservaciones.Models.Dtos.ReservationDto>
+@{
+    ViewData["Title"] = "Reservaciones";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Reservaciones</h2>
+    <a class="btn btn-primary" href="@Url.Action("Save")">Nueva Reservación</a>
+</div>
+@if(ViewBag.ApiRaw != null){
+    <div class="mb-3">
+        <h6>Debug: API raw response</h6>
+        <pre style="max-height:200px; overflow:auto; background:#f8f9fa; padding:10px;">@ViewBag.ApiRaw</pre>
+    </div>
+}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Paquete</th>
+            <th>CheckIn</th>
+            <th>Noche(s)</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model != null && Model.Any())
+        {
+            foreach(var r in Model){
+                <tr>
+                    <td>@(String.IsNullOrWhiteSpace(r.Client?.Name) ? string.Join(" ", new[]{r.Client?.FirstName, r.Client?.LastName}.Where(s=>!string.IsNullOrWhiteSpace(s))) : r.Client?.Name)</td>
+                    <td>@(String.IsNullOrWhiteSpace(r.Package?.Name) ? (r.Package?.Description ?? "") : r.Package?.Name)</td>
+                    <td>@r.CheckIn.ToString("yyyy-MM-dd")</td>
+                    <td>@r.Nights</td>
+                    <td>@r.TotalUSD</td>
+                    <td>
+                        <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = r.Reservation_id })">Detalles</a>
+                        <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = r.Reservation_id })">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = r.Reservation_id })">Eliminar</a>
+                        <a class="btn btn-sm btn-secondary" href="@Url.Action("Invoice", new { id = r.Reservation_id })">Factura</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="6" class="text-center">No hay reservaciones</td></tr>
+        }
+    </tbody>
+</table>

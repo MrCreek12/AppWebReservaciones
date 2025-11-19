@@ -1,0 +1,139 @@
+﻿using AppWebReservaciones.Models.ViewModels;
+using AppWebReservaciones.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
+using Newtonsoft.Json.Linq;
+using System.Text;
+
+namespace AppWebReservaciones.Controllers
+{
+    public class AuthController : Controller
+    {
+        private readonly IAuthService _authService;
+
+        public AuthController(IAuthService authService)
+        {
+            _authService = authService;
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View(new LoginViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel vm)
+        {
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            var token = await _authService.LoginAsync(vm.Username, vm.Password);
+            if (string.IsNullOrEmpty(token))
+            {
+                ModelState.AddModelError(string.Empty, "Usuario o contraseña inválidos");
+                return View(vm);
+            }
+
+            // Guardar token en cookie segura (para APIs u otros usos)
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = DateTimeOffset.UtcNow.AddHours(8)
+            };
+            Response.Cookies.Append("JWToken", token, cookieOptions);
+
+            // También guardar en sesión para compatibilidad con otros controladores
+            HttpContext.Session.SetString("token", token);
+            HttpContext.Session.SetString("JWToken", token);
+
+            // Try to extract user id from JWT payload if token is JWT
+            string? userIdValue = null;
+            try
+            {
+                var parts = token.Split('.');
+                if (parts.Length >= 2)
+                {
+                    string payload = parts[1];
+                    // base64url decode
+                    payload = payload.PadRight(payload.Length + (4 - payload.Length % 4) % 4, '=');
+                    payload = payload.Replace('-', '+').Replace('_', '/');
+                    var bytes = Convert.FromBase64String(payload);
+                    var json = Encoding.UTF8.GetString(bytes);
+                    var obj = JObject.Parse(json);
+                    // try common claim names
+                    string[] keys = new[] { "user_id", "userid", "id", "sub", "nameid" };
+                    foreach (var k in keys)
+                    {
+                        var tok = obj.SelectToken(k, false);
+                        if (tok == null)
+                        {
+                            // try without underscore
+                            tok = obj.SelectToken(k.Replace("_", ""), false);
+                        }
+                        if (tok != null)
+                        {
+                            userIdValue = tok.ToString();
+                            break;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // ignore errors parsing token
+            }
+
+            // Crear claims y principal para autenticación de la aplicación (cookie)
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, vm.Username),
+                new Claim("jwt", token)
+            };
+
+            if (!string.IsNullOrEmpty(userIdValue))
+            {
+                claims.Add(new Claim("userid", userIdValue));
+                // also add standard NameIdentifier
+                claims.Add(new Claim(ClaimTypes.NameIdentifier, userIdValue));
+                HttpContext.Session.SetString("user_id", userIdValue);
+            }
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = true,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddHours(8)
+            };
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authProperties);
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            // Eliminar cookie y sesión
+            Response.Cookies.Delete("JWToken");
+            HttpContext.Session.Remove("token");
+            HttpContext.Session.Remove("JWToken");
+            HttpContext.Session.Remove("user_id");
+            HttpContext.Session.Clear();
+
+            // Sign out cookie authentication
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Index", "Home");
+        }
+    }
+}

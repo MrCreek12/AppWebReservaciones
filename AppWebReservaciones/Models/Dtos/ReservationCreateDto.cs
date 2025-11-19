@@ -1,0 +1,25 @@
+using System;
+
+namespace AppWebReservaciones.Models.Dtos
+{
+    public class ReservationCreateDto
+    {
+        public int Reservation_id { get; set; }
+        public int Client_id { get; set; }
+        public int Package_id { get; set; }
+        public int User_id { get; set; }
+        public DateTime ReservationDate { get; set; }
+        public DateTime CheckIn { get; set; }
+        public DateTime CheckOut { get; set; }
+        public int Nights { get; set; }
+        public decimal Subtotal { get; set; }
+        public decimal Discount { get; set; }
+        public decimal Tax { get; set; }
+        public decimal TotalCRC { get; set; }
+        public decimal TotalUSD { get; set; }
+        public decimal ExchangeRate { get; set; }
+        public string PaymentMethod { get; set; }
+        public string? CheckNumber { get; set; }
+        public string? BankName { get; set; }
+    }
+}

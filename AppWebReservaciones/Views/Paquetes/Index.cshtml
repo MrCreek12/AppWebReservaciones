@@ -1,0 +1,39 @@
+@model List<AppWebReservaciones.Models.Dtos.PackageDto>
+@{
+    ViewData["Title"] = "Paquetes";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Paquetes</h2>
+    <a class="btn btn-primary" href="@Url.Action("Save")">Nuevo Paquete</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Precio</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model != null && Model.Any())
+        {
+            foreach(var p in Model){
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Description</td>
+                    <td>@p.BasePrice</td>
+                    <td>
+                        <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = p.Package_id })">Detalles</a>
+                        <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = p.Package_id })">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = p.Package_id })">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="4" class="text-center">No hay paquetes</td></tr>
+        }
+    </tbody>
+</table>

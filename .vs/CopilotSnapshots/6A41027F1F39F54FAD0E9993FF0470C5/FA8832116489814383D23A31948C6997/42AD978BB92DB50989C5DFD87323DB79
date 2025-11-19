@@ -1,0 +1,35 @@
+﻿@model List<AppWebReservaciones.Models.Dtos.ReservationDto>
+@{
+    ViewData["Title"] = "Reservaciones";
+}
+<h2>Reservaciones</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Save")">Nueva Reservación</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Paquete</th>
+            <th>CheckIn</th>
+            <th>Noche(s)</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var r in Model ?? new List<AppWebReservaciones.Models.Dtos.ReservationDto>()){
+            <tr>
+                <td>@r.Client?.Name</td>
+                <td>@r.Package?.Name</td>
+                <td>@r.CheckIn.ToString("yyyy-MM-dd")</td>
+                <td>@r.Nights</td>
+                <td>@r.TotalUSD</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = r.Reservation_id })">Detalles</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = r.Reservation_id })">Editar</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = r.Reservation_id })">Eliminar</a>
+                    <a class="btn btn-sm btn-secondary" href="@Url.Action("Invoice", new { id = r.Reservation_id })">Factura</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
