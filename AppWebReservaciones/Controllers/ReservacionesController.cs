@@ -227,14 +227,46 @@ namespace AppWebReservaciones.Controllers
             // Attempt to get user id from claims/session
             int userId = 0;
             var claimUser = User?.FindFirst("user_id")?.Value;
-            if (!string.IsNullOrWhiteSpace(claimUser) && int.TryParse(claimUser, out var tmp)) userId = tmp;
+            _logger.LogInformation("Attempting to get user_id from claims: {ClaimUserId}", claimUser ?? "NULL");
+            
+            if (!string.IsNullOrWhiteSpace(claimUser) && int.TryParse(claimUser, out var tmp))
+            {
+                userId = tmp;
+                _logger.LogInformation("user_id from claims: {UserId}", userId);
+            }
+            
             var sessionUser = HttpContext.Session.GetString("user_id");
-            if (userId == 0 && !string.IsNullOrWhiteSpace(sessionUser) && int.TryParse(sessionUser, out tmp)) userId = tmp;
+            _logger.LogInformation("Attempting to get user_id from session: {SessionUserId}", sessionUser ?? "NULL");
+            
+            if (userId == 0 && !string.IsNullOrWhiteSpace(sessionUser) && int.TryParse(sessionUser, out tmp))
+            {
+                userId = tmp;
+                _logger.LogInformation("user_id from session: {UserId}", userId);
+            }
 
             // Require authenticated user id to create reservation
             if (userId == 0)
             {
-                ModelState.AddModelError(string.Empty, "Debe iniciar sesión para crear una reservación.");
+                _logger.LogWarning("Cannot create reservation: user_id is 0. User is authenticated: {IsAuthenticated}, Username: {Username}", 
+                    User?.Identity?.IsAuthenticated, User?.Identity?.Name);
+                
+                // Log all available claims for debugging
+                if (User?.Claims != null)
+                {
+                    _logger.LogInformation("Available claims:");
+                    foreach (var claim in User.Claims)
+                    {
+                        _logger.LogInformation("  {Type}: {Value}", claim.Type, claim.Value);
+                    }
+                }
+                
+                // Log session keys
+                _logger.LogInformation("Session keys: {Keys}", string.Join(", ", HttpContext.Session.Keys));
+                
+                ModelState.AddModelError(string.Empty, "?? Sesión desactualizada detectada.");
+                ModelState.AddModelError(string.Empty, "Por favor, use el botón 'Logout' en la parte superior derecha y vuelva a iniciar sesión.");
+                ModelState.AddModelError(string.Empty, "Esto actualizará su sesión con los permisos necesarios.");
+                
                 var respPk = await client.GetAsync("/api/paquetes/list");
                 if (respPk.IsSuccessStatusCode)
                 {
@@ -243,6 +275,8 @@ namespace AppWebReservaciones.Controllers
                 }
                 return View(vm);
             }
+
+            _logger.LogInformation("Creating reservation with user_id: {UserId}", userId);
 
             // Build DTO values using only the required fields
             var dto = new
@@ -286,7 +320,7 @@ namespace AppWebReservaciones.Controllers
                 return RedirectToAction("Index");
             }
 
-            ModelState.AddModelError(string.Empty, $"No se pudo crear la reservación. Status: {(int)res.StatusCode} - {res.ReasonPhrase}.");
+            ModelState.AddModelError(string.Empty, $"No se pudo crear la reservación. Status: {(int)res.StatusCode} - {res.ReasonPhrase}. Detalles: {content}");
 
             // reload packages
             var respPk2 = await client.GetAsync("/api/paquetes/list");

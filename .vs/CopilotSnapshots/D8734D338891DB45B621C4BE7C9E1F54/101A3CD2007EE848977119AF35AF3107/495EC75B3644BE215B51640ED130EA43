@@ -1,0 +1,82 @@
+﻿using Newtonsoft.Json.Linq;
+using System.Text;
+
+namespace AppWebReservaciones.Services
+{
+    public class AuthService : IAuthService
+    {
+        private readonly IHttpClientFactory _httpFactory;
+
+        public AuthService(IHttpClientFactory httpFactory)
+        {
+            _httpFactory = httpFactory;
+        }
+
+        public async Task<string?> LoginAsync(string username, string password)
+        {
+            var client = _httpFactory.CreateClient("security");
+
+            var payload = new
+            {
+                emailOrUsername = username,
+                password = password
+            };
+
+            var content = new StringContent(
+                Newtonsoft.Json.JsonConvert.SerializeObject(payload),
+                Encoding.UTF8,
+                "application/json"
+            );
+
+            var res = await client.PostAsync("/api/auth/login", content);
+
+            if (!res.IsSuccessStatusCode)
+                return null;
+
+            var json = await res.Content.ReadAsStringAsync();
+            var obj = JObject.Parse(json);
+
+            return obj["token"]?.ToString();
+        }
+
+        public string? ExtractUserIdFromToken(string token)
+        {
+            if (string.IsNullOrEmpty(token))
+                return null;
+
+            try
+            {
+                // Decodificar el JWT (formato: header.payload.signature)
+                var parts = token.Split('.');
+                if (parts.Length != 3)
+                    return null;
+
+                // Decodificar el payload (segunda parte)
+                var payload = parts[1];
+                
+                // Agregar padding si es necesario
+                switch (payload.Length % 4)
+                {
+                    case 2: payload += "=="; break;
+                    case 3: payload += "="; break;
+                }
+
+                var payloadBytes = Convert.FromBase64String(payload);
+                var payloadJson = Encoding.UTF8.GetString(payloadBytes);
+                var payloadObj = JObject.Parse(payloadJson);
+
+                // Intentar extraer user_id de diferentes posibles claims
+                var userId = payloadObj["user_id"]?.ToString() 
+                          ?? payloadObj["userId"]?.ToString()
+                          ?? payloadObj["sub"]?.ToString()
+                          ?? payloadObj["nameid"]?.ToString();
+
+                return userId;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+    }
+}

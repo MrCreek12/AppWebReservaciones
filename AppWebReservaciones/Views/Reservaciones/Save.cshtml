@@ -5,6 +5,33 @@
 <div class="row justify-content-center">
     <div class="col-md-8">
         <h2>Nueva Reservación</h2>
+        
+        @* Show authentication warning if needed *@
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Any(e => e.Value.Errors.Any(err => err.ErrorMessage.Contains("Sesión desactualizada"))))
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <h5 class="alert-heading">?? Actualización de Sesión Requerida</h5>
+                <hr>
+                <p class="mb-2"><strong>Para crear reservaciones, necesita actualizar su sesión:</strong></p>
+                <ol class="mb-3">
+                    <li>Haga clic en el botón <strong>"Cerrar Sesión"</strong> abajo</li>
+                    <li>Vuelva a iniciar sesión con sus credenciales</li>
+                    <li>Regrese a esta página e intente crear la reservación nuevamente</li>
+                </ol>
+                
+                <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión y Volver a Iniciar
+                    </button>
+                </form>
+                
+                <hr class="mt-3 mb-2">
+                <p class="mb-0"><small><strong>¿Por qué sucede esto?</strong> Esto es necesario una sola vez para actualizar su sesión con los permisos más recientes del sistema de autenticación.</small></p>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        
         @if(TempData["ApiError"] != null){
             <div class="alert alert-danger">@TempData["ApiError"]</div>
         }

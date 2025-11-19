@@ -1853,23 +1853,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Usuario\\.nuget\\packages\\": {},
+    "C:\\Users\\Dell\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\PRACTICA EXAMEN FINAL\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
+      "projectUniqueName": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
       "projectName": "AppWebReservaciones",
-      "projectPath": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\PRACTICA EXAMEN FINAL\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
-      "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\PRACTICA EXAMEN FINAL\\AppWebReservaciones\\AppWebReservaciones\\obj\\",
+      "projectPath": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
+      "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
+      "outputPath": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Usuario\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Dell\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -1934,7 +1934,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
