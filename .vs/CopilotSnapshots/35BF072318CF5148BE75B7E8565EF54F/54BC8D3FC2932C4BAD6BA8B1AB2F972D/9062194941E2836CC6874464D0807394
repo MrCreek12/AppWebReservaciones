@@ -1,0 +1,21 @@
+﻿@model AppWebReservaciones.Models.Dtos.PackageDto
+@{
+    ViewData["Title"] = "Detalle Paquete";
+}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Detalle Paquete</h2>
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Descripcion</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">@Model.BasePrice</dd>
+        </dl>
+        <p>
+            <a class="btn btn-secondary" href="@Url.Action("Index")">Volver</a>
+            <a class="btn btn-warning ms-2" href="@Url.Action("Edit", new { id = Model.Package_id })">Editar</a>
+        </p>
+    </div>
+</div>

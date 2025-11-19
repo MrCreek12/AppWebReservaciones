@@ -1,0 +1,152 @@
+﻿@model AppWebReservaciones.Models.Dtos.ReservationDto
+@{
+    ViewData["Title"] = "Editar Reservación";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-pencil-square"></i> Editar Reservación</h2>
+                <p class="text-muted">Actualiza los datos de la reservación #@Model.Reservation_id</p>
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle"></i> Datos de la Reservación
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <input type="hidden" asp-for="Reservation_id" />
+                        <input type="hidden" asp-for="Client_id" />
+                        <input type="hidden" asp-for="Package_id" />
+
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <!-- CLIENT AND PACKAGE INFO (READ-ONLY) -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-person"></i> Cliente
+                                </label>
+                                <input class="form-control" value="@(String.IsNullOrWhiteSpace(Model.Client?.Name) ? (Model.Client?.FirstName + " " + Model.Client?.LastName) : Model.Client?.Name)" disabled />
+                                <span class="text-muted small">Cédula: @(String.IsNullOrWhiteSpace(Model.Client?.Cedula) ? Model.Client?.NationalId : Model.Client?.Cedula)</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-box"></i> Paquete
+                                </label>
+                                <input class="form-control" value="@(String.IsNullOrWhiteSpace(Model.Package?.Name) ? Model.Package?.Description : Model.Package?.Name)" disabled />
+                                <span class="text-muted small">Precio base: $@Model.Package?.BasePrice</span>
+                            </div>
+                        </div>
+
+                        <!-- DATE AND NIGHTS -->
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="CheckIn" class="form-label">
+                                    <i class="bi bi-calendar-check"></i> Fecha Check-in
+                                </label>
+                                <input asp-for="CheckIn" class="form-control" type="date" />
+                                <span asp-validation-for="CheckIn" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Nights" class="form-label">
+                                    <i class="bi bi-moon"></i> Noches
+                                </label>
+                                <input asp-for="Nights" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="Nights" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="NumberOfPeople" class="form-label">
+                                    <i class="bi bi-people"></i> Número de personas
+                                </label>
+                                <input asp-for="NumberOfPeople" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="NumberOfPeople" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- PAYMENT FIELDS -->
+                        <div class="row mt-3">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PaymentMethod" class="form-label">
+                                    <i class="bi bi-credit-card"></i> Método de Pago
+                                </label>
+                                <input asp-for="PaymentMethod" class="form-control" placeholder="Ej: Tarjeta, Transferencia, Efectivo" />
+                                <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="CheckNumber" class="form-label">
+                                    <i class="bi bi-receipt"></i> Número de Cheque
+                                </label>
+                                <input asp-for="CheckNumber" class="form-control" />
+                                <span asp-validation-for="CheckNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="BankName" class="form-label">
+                                    <i class="bi bi-building"></i> Banco
+                                </label>
+                                <input asp-for="BankName" class="form-control" />
+                                <span asp-validation-for="BankName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- EXISTING PAYMENTS INFO -->
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <label class="form-label text-muted small">Pagos registrados</label>
+                                @if (Model.Payments != null && Model.Payments.Any())
+                                {
+                                    <ul class="list-group">
+                                        @foreach(var p in Model.Payments)
+                                        {
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <strong>@p.Method</strong>
+                                                </div>
+                                                <span class="badge bg-secondary">ID: @p.Payment_id</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info">No hay pagos registrados para esta reservación.</div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Guardar Cambios
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>

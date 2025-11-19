@@ -12,6 +12,7 @@
         public DateTime CheckOut { get; set; }
 
         public int Nights { get; set; }
+        public int NumberOfPeople { get; set; } // added to allow editing number of people
         public decimal Subtotal { get; set; }
         public decimal Discount { get; set; }
         public decimal Tax { get; set; }
@@ -23,8 +24,9 @@
         public string? CheckNumber { get; set; }
         public string? BankName { get; set; }
 
-        public ClientDto Client { get; set; }
-        public PackageDto Package { get; set; }
-        public List<PaymentDto> Payments { get; set; }
+        // Make nested objects nullable to avoid implicit required validation on form post
+        public ClientDto? Client { get; set; }
+        public PackageDto? Package { get; set; }
+        public List<PaymentDto>? Payments { get; set; }
     }
 }

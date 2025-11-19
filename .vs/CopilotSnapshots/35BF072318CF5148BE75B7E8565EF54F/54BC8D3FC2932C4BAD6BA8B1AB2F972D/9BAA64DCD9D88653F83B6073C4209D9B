@@ -1,0 +1,153 @@
+﻿@model AppWebReservaciones.Models.Dtos.ReservationDto
+@{
+    ViewData["Title"] = "Detalles de la Reservación";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-calendar-check"></i> Detalles de la Reservación</h2>
+                <p class="text-muted">Información completa de la reservación #@Model.Reservation_id</p>
+            </div>
+
+            <!-- DETAILS CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle"></i> Información de la Reservación
+                </div>
+                <div class="card-body">
+                    <!-- CLIENT INFO -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Cliente</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-person"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Client?.Name) ? 
+                                    string.Join(" ", new[]{Model.Client?.FirstName, Model.Client?.LastName}.Where(s=>!string.IsNullOrWhiteSpace(s))) : 
+                                    Model.Client?.Name)
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Paquete</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-box"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Package?.Name) ? 
+                                    (Model.Package?.Description ?? "") : 
+                                    Model.Package?.Name)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- DATES AND NIGHTS -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Check-in</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-calendar-check"></i> 
+                                @Model.CheckIn.ToString("dd/MM/yyyy")
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Noches</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-moon"></i> 
+                                <span class="badge bg-primary">@Model.Nights</span>
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Check-out</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-calendar"></i> 
+                                @Model.CheckOut.ToString("dd/MM/yyyy")
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PRICING INFO -->
+                    <hr>
+                    <h5 class="mt-3 mb-3"><i class="bi bi-cash-coin"></i> Detalles de Precios</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Subtotal</label>
+                            <p class="h6 mb-0">$@Model.Subtotal.ToString("F2")</p>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Descuento</label>
+                            <p class="h6 mb-0">-$@Model.Discount.ToString("F2")</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Impuesto</label>
+                            <p class="h6 mb-0">$@Model.Tax.ToString("F2")</p>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Total USD</label>
+                            <p class="h6 mb-0">
+                                <span class="badge bg-success">$@Model.TotalUSD.ToString("F2")</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT INFO -->
+                    <hr>
+                    <h5 class="mt-3 mb-3"><i class="bi bi-credit-card"></i> Información de Pago</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Método de Pago</label>
+                            <p class="h6 mb-0">
+                                @(String.IsNullOrWhiteSpace(Model.PaymentMethod) ? "N/A" : Model.PaymentMethod)
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label text-muted small">Número de Cheque</label>
+                            <p class="h6 mb-0">
+                                @(String.IsNullOrWhiteSpace(Model.CheckNumber) ? "N/A" : Model.CheckNumber)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-2">
+                            <label class="form-label text-muted small">Banco</label>
+                            <p class="h6 mb-0">
+                                @(String.IsNullOrWhiteSpace(Model.BankName) ? "N/A" : Model.BankName)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-primary" href="@Url.Action("Edit", new { id = Model.Reservation_id })">
+                    <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <a class="btn btn-secondary" href="@Url.Action("Invoice", new { id = Model.Reservation_id })">
+                    <i class="bi bi-file-earmark-pdf"></i> Ver Factura
+                </a>
+                <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>

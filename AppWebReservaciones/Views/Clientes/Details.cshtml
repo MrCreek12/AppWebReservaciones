@@ -1,25 +1,109 @@
 @model AppWebReservaciones.Models.Dtos.ClientDto
 @{
-    ViewData["Title"] = "Detalle Cliente";
+    ViewData["Title"] = "Detalles del Cliente";
 }
-<div class="row">
-    <div class="col-md-8">
-        <h2>Detalle Cliente</h2>
-        <dl class="row">
-            <dt class="col-sm-3">Cedula</dt>
-            <dd class="col-sm-9">@Model.Cedula</dd>
-            <dt class="col-sm-3">Nombre</dt>
-            <dd class="col-sm-9">@Model.Name</dd>
-            <dt class="col-sm-3">Telefono</dt>
-            <dd class="col-sm-9">@Model.Phone</dd>
-            <dt class="col-sm-3">Email</dt>
-            <dd class="col-sm-9">@Model.Email</dd>
-            <dt class="col-sm-3">Direccion</dt>
-            <dd class="col-sm-9">@Model.Address</dd>
-        </dl>
-        <p>
-            <a class="btn btn-secondary" href="@Url.Action("Index")">Volver</a>
-            <a class="btn btn-warning ms-2" href="@Url.Action("Edit", new { id = Model.Client_id })">Editar</a>
-        </p>
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-person-vcard"></i> Detalles del Cliente</h2>
+                <p class="text-muted">Información completa del cliente registrado</p>
+            </div>
+
+            <!-- DETAILS CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle"></i> Información Personal
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Cédula</label>
+                            <p class="h6">
+                                <span class="badge bg-light text-dark">
+                                    @(String.IsNullOrWhiteSpace(Model.Cedula) ? Model.NationalId : Model.Cedula)
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Teléfono</label>
+                            <p class="h6">
+                                <i class="bi bi-telephone"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Phone) ? "N/A" : Model.Phone)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Nombre</label>
+                            <p class="h6">
+                                <i class="bi bi-person"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Name) ? (Model.FirstName + " " + Model.LastName) : Model.Name)
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Apellido</label>
+                            <p class="h6">@(String.IsNullOrWhiteSpace(Model.LastName) ? "N/A" : Model.LastName)</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label text-muted small">Email</label>
+                            <p class="h6">
+                                <i class="bi bi-envelope"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Email) ? "N/A" : Model.Email)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label text-muted small">Dirección</label>
+                            <p class="h6">
+                                <i class="bi bi-geo-alt"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Address) ? "N/A" : Model.Address)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="form-label text-muted small">Fecha de Registro</label>
+                            <p class="h6">
+                                <i class="bi bi-calendar"></i> 
+                                @Model.RegisterDate.ToString("dd/MM/yyyy")
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="d-flex gap-2 mt-4">
+                <a class="btn btn-primary" href="@Url.Action("Edit", new { id = Model.Client_id })">
+                    <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
     </div>
 </div>
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>

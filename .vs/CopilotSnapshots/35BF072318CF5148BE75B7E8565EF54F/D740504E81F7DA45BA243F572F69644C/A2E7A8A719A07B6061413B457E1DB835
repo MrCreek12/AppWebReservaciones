@@ -1,0 +1,104 @@
+﻿@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-pencil-square"></i> Editar Cliente</h2>
+                <p class="text-muted">Actualiza la información del cliente</p>
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <input type="hidden" asp-for="Client_id" />
+                        <input type="hidden" asp-for="RegisterDate" />
+                        <input type="hidden" asp-for="NationalId" />
+                        <input type="hidden" asp-for="FirstName" />
+                        
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <!-- ROW 1 -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Cedula" class="form-label">
+                                    <i class="bi bi-card-text"></i> Cédula
+                                </label>
+                                <input asp-for="Cedula" class="form-control" required />
+                                <span asp-validation-for="Cedula" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Phone" class="form-label">
+                                    <i class="bi bi-telephone"></i> Teléfono
+                                </label>
+                                <input asp-for="Phone" class="form-control" placeholder="+506 1234-5678" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- ROW 2 -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="bi bi-person"></i> Nombre
+                                </label>
+                                <input asp-for="Name" class="form-control" required />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label">
+                                    <i class="bi bi-person-badge"></i> Apellido
+                                </label>
+                                <input asp-for="LastName" class="form-control" required />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3 -->
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="Email" class="form-label">
+                                    <i class="bi bi-envelope"></i> Email
+                                </label>
+                                <input asp-for="Email" class="form-control" type="email" placeholder="correo@ejemplo.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- ROW 4 -->
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="Address" class="form-label">
+                                    <i class="bi bi-geo-alt"></i> Dirección
+                                </label>
+                                <textarea asp-for="Address" class="form-control" rows="3" placeholder="Dirección del cliente"></textarea>
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Guardar Cambios
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

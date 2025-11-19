@@ -2,65 +2,123 @@
 @{
     ViewData["Title"] = "Eliminar Reservación";
 }
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card border-danger">
-            <div class="card-header bg-danger text-white">
-                <h4 class="mb-0">Eliminar Reservación</h4>
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-exclamation-triangle"></i> Eliminar Reservación</h2>
+                <p class="text-muted">Esta acción no se puede deshacer</p>
             </div>
-            <div class="card-body">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
-                <p class="alert alert-warning">¿Estás seguro de que deseas eliminar esta reservación?</p>
-                
-                <div class="mb-3">
-                    <label class="form-label"><strong>ID Reservación:</strong></label>
-                    <p>@Model?.Reservation_id</p>
-                </div>
 
-                <div class="mb-3">
-                    <label class="form-label"><strong>Cliente:</strong></label>
-                    <p>@(Model?.Client?.Name ?? "N/A")</p>
+            <!-- DELETE CARD -->
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <i class="bi bi-exclamation-circle"></i> Confirmación de Eliminación
                 </div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>¿Estás seguro?</strong>
+                        <p class="mb-0 mt-2">Estás a punto de eliminar permanentemente esta reservación.</p>
+                    </div>
+                    
+                    <!-- RESERVATION INFO -->
+                    <div class="bg-light p-3 rounded mb-3">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label text-muted small">ID Reservación</label>
+                                <p class="h6 mb-0">
+                                    <span class="badge bg-secondary">@Model?.Reservation_id</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label text-muted small">Cliente</label>
+                                <p class="h6 mb-0">
+                                    <i class="bi bi-person"></i> 
+                                    @(Model?.Client?.Name ?? "N/A")
+                                </p>
+                            </div>
+                        </div>
 
-                <div class="mb-3">
-                    <label class="form-label"><strong>Cédula:</strong></label>
-                    <p>@(string.IsNullOrWhiteSpace(Model?.Client?.Cedula) ? Model?.Client?.NationalId : Model?.Client?.Cedula)</p>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label text-muted small">Cédula</label>
+                                <p class="h6 mb-0">
+                                    <span class="badge bg-light text-dark">
+                                        @(string.IsNullOrWhiteSpace(Model?.Client?.Cedula) ? Model?.Client?.NationalId : Model?.Client?.Cedula)
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label text-muted small">Paquete</label>
+                                <p class="h6 mb-0">
+                                    <i class="bi bi-box"></i> 
+                                    @(Model?.Package?.Name ?? "N/A")
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label text-muted small">Check-in</label>
+                                <p class="h6 mb-0">@Model?.CheckIn.ToString("dd/MM/yyyy")</p>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label text-muted small">Check-out</label>
+                                <p class="h6 mb-0">@Model?.CheckOut.ToString("dd/MM/yyyy")</p>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label text-muted small">Noches</label>
+                                <p class="h6 mb-0">
+                                    <span class="badge bg-primary">@Model?.Nights</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label text-muted small">Total</label>
+                                <p class="h6 mb-0">
+                                    <span class="badge bg-success">
+                                        ₡ @Model?.TotalCRC.ToString("N2") / $@Model?.TotalUSD.ToString("N2")
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <form asp-action="Delete" method="post" class="d-inline w-100">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Reservation_id" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger flex-grow-1">
+                                <i class="bi bi-trash"></i> Eliminar Permanentemente
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><strong>Paquete:</strong></label>
-                    <p>@(Model?.Package?.Name ?? "N/A")</p>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><strong>Check-in:</strong></label>
-                    <p>@Model?.CheckIn.ToString("dd/MM/yyyy")</p>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><strong>Check-out:</strong></label>
-                    <p>@Model?.CheckOut.ToString("dd/MM/yyyy")</p>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><strong>Noches:</strong></label>
-                    <p>@Model?.Nights</p>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><strong>Total (CRC):</strong></label>
-                    <p>₡ @Model?.TotalCRC.ToString("N2")</p>
-                </div>
-
-                <form asp-action="Delete" method="post" class="d-inline">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" asp-for="Reservation_id" />
-                    <button type="submit" class="btn btn-danger">
-                        <i class="bi bi-trash"></i> Eliminar Reservación
-                    </button>
-                    <a class="btn btn-secondary ms-2" href="@Url.Action("Index")">Cancelar</a>
-                </form>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>

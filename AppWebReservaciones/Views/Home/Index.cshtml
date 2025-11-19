@@ -1,8 +1,174 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="py-4">
+    <!-- HERO SECTION -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-section text-white p-5 rounded-3" style="background: linear-gradient(135deg, #FF8C42 0%, #E67E2B 100%);">
+                <h1 class="mb-2">
+                    <i class="bi bi-calendar2-check"></i> Bienvenido a BeachSA
+                </h1>
+                <p class="mb-0 fs-5">Sistema de Gestión de Reservaciones - Administra fácilmente tus clientes, paquetes y reservaciones</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4 mb-5">
+        <!-- CLIENTES CARD -->
+        <div class="col-md-6 col-lg-3">
+            <a href="@Url.Action("Index", "Clientes")" class="dashboard-card text-decoration-none">
+                <div class="dashboard-card-header">
+                    <i class="bi bi-people-fill"></i>
+                    <h5 class="dashboard-card-title mb-0">Clientes</h5>
+                </div>
+                <div class="dashboard-card-body d-flex flex-column justify-content-center align-items-center">
+                    <p class="dashboard-count mb-1">0</p>
+                    <p class="dashboard-label">Clientes registrados</p>
+                    <small class="text-muted mt-3">Haz clic para gestionar</small>
+                </div>
+            </a>
+        </div>
+
+        <!-- PAQUETES CARD -->
+        <div class="col-md-6 col-lg-3">
+            <a href="@Url.Action("Index", "Paquetes")" class="dashboard-card text-decoration-none">
+                <div class="dashboard-card-header">
+                    <i class="bi bi-box-fill"></i>
+                    <h5 class="dashboard-card-title mb-0">Paquetes</h5>
+                </div>
+                <div class="dashboard-card-body d-flex flex-column justify-content-center align-items-center">
+                    <p class="dashboard-count mb-1">0</p>
+                    <p class="dashboard-label">Paquetes disponibles</p>
+                    <small class="text-muted mt-3">Haz clic para gestionar</small>
+                </div>
+            </a>
+        </div>
+
+        <!-- RESERVACIONES CARD -->
+        <div class="col-md-6 col-lg-3">
+            <a href="@Url.Action("Index", "Reservaciones")" class="dashboard-card text-decoration-none">
+                <div class="dashboard-card-header">
+                    <i class="bi bi-calendar-check-fill"></i>
+                    <h5 class="dashboard-card-title mb-0">Reservaciones</h5>
+                </div>
+                <div class="dashboard-card-body d-flex flex-column justify-content-center align-items-center">
+                    <p class="dashboard-count mb-1">0</p>
+                    <p class="dashboard-label">Reservaciones activas</p>
+                    <small class="text-muted mt-3">Haz clic para gestionar</small>
+                </div>
+            </a>
+        </div>
+
+        <!-- CREAR RESERVACIÓN CARD -->
+        <div class="col-md-6 col-lg-3">
+            <a href="@Url.Action("Save", "Reservaciones")" class="dashboard-card text-decoration-none">
+                <div class="dashboard-card-header" style="background: linear-gradient(135deg, #27AE60 0%, #1E8449 100%);">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    <h5 class="dashboard-card-title mb-0">Nueva</h5>
+                </div>
+                <div class="dashboard-card-body d-flex flex-column justify-content-center align-items-center">
+                    <p class="fs-6 fw-bold text-success mb-0">Crear Reservación</p>
+                    <small class="text-muted mt-3">Registrar nueva reservación</small>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-lightning"></i> Acciones Rápidas
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Save", "Clientes")" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-person-plus"></i> Nuevo Cliente
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Save", "Paquetes")" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-box-seam"></i> Nuevo Paquete
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Save", "Reservaciones")" class="btn btn-primary w-100">
+                                <i class="bi bi-calendar-plus"></i> Nueva Reservación
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Index", "Clientes")" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-search"></i> Ver Clientes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO CARDS -->
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle"></i> Sobre BeachSA
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">
+                        Sistema integral de gestión de reservaciones para playas y resorts. 
+                        Administra tu negocio de forma sencilla y efectiva.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-primary">Gestión de Clientes</span>
+                        <span class="badge bg-primary">Paquetes</span>
+                        <span class="badge bg-primary">Reservaciones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-lightbulb"></i> Consejos Útiles
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <strong>Gestión Eficiente:</strong> Registra todos tus clientes en el sistema
+                        </li>
+                        <li class="mb-2">
+                            <strong>Paquetes:</strong> Crea paquetes con precios atractivos
+                        </li>
+                        <li>
+                            <strong>Reservaciones:</strong> Administra todas tus reservaciones en un solo lugar
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    .hero-section {
+        box-shadow: 0 4px 12px rgba(255, 140, 66, 0.2);
+    }
+
+    .btn-outline-primary {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+</style>

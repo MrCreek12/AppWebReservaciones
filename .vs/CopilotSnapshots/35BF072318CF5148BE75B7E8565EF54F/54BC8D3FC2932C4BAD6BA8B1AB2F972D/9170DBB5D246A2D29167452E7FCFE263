@@ -1,0 +1,95 @@
+﻿@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-exclamation-triangle"></i> Eliminar Cliente</h2>
+                <p class="text-muted">Esta acción no se puede deshacer</p>
+            </div>
+
+            <!-- DELETE CARD -->
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <i class="bi bi-exclamation-circle"></i> Confirmación de Eliminación
+                </div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>¿Estás seguro?</strong>
+                        <p class="mb-0 mt-2">Estás a punto de eliminar permanentemente este cliente y todos sus datos asociados.</p>
+                    </div>
+                    
+                    <!-- CLIENT INFO -->
+                    <div class="bg-light p-3 rounded mb-3">
+                        <div class="mb-2">
+                            <label class="form-label text-muted small">Cédula</label>
+                            <p class="h6 mb-0">
+                                <span class="badge bg-secondary">
+                                    @(string.IsNullOrWhiteSpace(Model.Cedula) ? Model.NationalId : Model.Cedula)
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label text-muted small">Nombre</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-person"></i> 
+                                @(string.IsNullOrWhiteSpace(Model.Name) ? string.Join(" ", new[] { Model.FirstName, Model.LastName }.Where(s => !string.IsNullOrWhiteSpace(s))) : Model.Name)
+                            </p>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label text-muted small">Email</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-envelope"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Email) ? "N/A" : Model.Email)
+                            </p>
+                        </div>
+
+                        <div class="mb-0">
+                            <label class="form-label text-muted small">Teléfono</label>
+                            <p class="h6 mb-0">
+                                <i class="bi bi-telephone"></i> 
+                                @(String.IsNullOrWhiteSpace(Model.Phone) ? "N/A" : Model.Phone)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <form asp-action="Delete" method="post" class="d-inline w-100">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Client_id" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger flex-grow-1">
+                                <i class="bi bi-trash"></i> Eliminar Permanentemente
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>
