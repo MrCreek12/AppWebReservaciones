@@ -80,6 +80,12 @@
             </div>
 
             <div class="mb-3">
+                <label asp-for="NumberOfPeople" class="form-label">Número de personas</label>
+                <input asp-for="NumberOfPeople" class="form-control" type="number" min="1" />
+                <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
                 <label asp-for="PaymentMethod" class="form-label">Método de Pago</label>
                 <input asp-for="PaymentMethod" class="form-control" />
             </div>

@@ -1,0 +1,66 @@
+﻿@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Editar Cliente</h2>
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Client_id" />
+            <input type="hidden" asp-for="RegisterDate" />
+            
+            <!-- Campos ocultos para sincronizar con NationalId y FirstName -->
+            <input type="hidden" asp-for="NationalId" />
+            <input type="hidden" asp-for="FirstName" />
+            <input type="hidden" asp-for="LastName" />
+            
+            <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Cedula" class="form-label"><strong>Cédula</strong></label>
+                <input asp-for="Cedula" class="form-control" required />
+                <span asp-validation-for="Cedula" class="text-danger small"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"><strong>Nombre</strong></label>
+                <input asp-for="Name" class="form-control" required />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label"><strong>Teléfono</strong></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+                <small class="form-text text-muted">Ej: +506 1234-5678</small>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"><strong>Email</strong></label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+                <small class="form-text text-muted">Ej: correo@ejemplo.com</small>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"><strong>Dirección</strong></label>
+                <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+            
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Guardar Cambios
+                </button>
+                <a class="btn btn-secondary" href="@Url.Action("Index")">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

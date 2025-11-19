@@ -10,6 +10,9 @@ namespace AppWebReservaciones.Models.ViewModels
         [Required]
         public string Name { get; set; }
 
+        [Required(ErrorMessage = "El apellido es obligatorio")]
+        public string LastName { get; set; }
+
         public string Phone { get; set; }
         public string Email { get; set; }
 

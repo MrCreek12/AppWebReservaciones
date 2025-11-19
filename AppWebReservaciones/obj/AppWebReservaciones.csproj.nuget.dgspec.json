@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj": {}
+    "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj": {}
   },
   "projects": {
-    "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj": {
+    "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
+        "projectUniqueName": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
         "projectName": "AppWebReservaciones",
-        "projectPath": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
-        "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
-        "outputPath": "D:\\Documentos\\Proyecto .net\\AppWebReservaciones\\AppWebReservaciones\\obj\\",
+        "projectPath": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\AppWebReservaciones.csproj",
+        "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Dell\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Usuario\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -50,6 +50,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "MailKit": {
+              "target": "Package",
+              "version": "[4.14.1, )"
+            },
             "Microsoft.AspNetCore.Authentication.Cookies": {
               "target": "Package",
               "version": "[2.3.0, )"
@@ -61,6 +65,10 @@
             "Newtonsoft.Json": {
               "target": "Package",
               "version": "[13.0.4, )"
+            },
+            "QuestPDF": {
+              "target": "Package",
+              "version": "[2025.7.4, )"
             }
           },
           "imports": [
@@ -82,7 +90,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

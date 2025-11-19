@@ -2,6 +2,7 @@ using AppWebMercantes.Models;
 using AppWebReservaciones.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
@@ -53,13 +54,20 @@ namespace AppWebReservaciones.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Save(PackageDto temp)
         {
+            if (!ModelState.IsValid)
+                return View(temp);
+
             client.DefaultRequestHeaders.Authorization = AutorizacionToken();
 
             var res = await client.PostAsJsonAsync("/api/paquetes/create", temp);
 
             if (res.IsSuccessStatusCode)
+            {
+                TempData["Message"] = "Paquete creado correctamente.";
                 return RedirectToAction("Index");
+            }
 
+            await ProcessErrorResponseAsync(res);
             return View(temp);
         }
 
@@ -92,12 +100,20 @@ namespace AppWebReservaciones.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(PackageDto temp)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(temp);
+            }
             client.DefaultRequestHeaders.Authorization = AutorizacionToken();
 
             var res = await client.PutAsJsonAsync($"/api/paquetes/update/{temp.Package_id}", temp);
             if (res.IsSuccessStatusCode)
+            {
+                TempData["Message"] = "Paquete actualizado correctamente.";
                 return RedirectToAction("Index");
+            }
 
+            await ProcessErrorResponseAsync(res);
             return View(temp);
         }
 
@@ -177,6 +193,78 @@ namespace AppWebReservaciones.Controllers
             }
 
             return View(paquete);
+        }
+
+        private async Task ProcessErrorResponseAsync(HttpResponseMessage response)
+        {
+            string content = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                ModelState.AddModelError(string.Empty, $"Error: {response.ReasonPhrase} (Status {((int)response.StatusCode)})");
+                return;
+            }
+
+            try
+            {
+                var token = JToken.Parse(content);
+
+                // If it's a validation errors object: { "errors": { "Name": ["..."], ... } }
+                if (token.Type == JTokenType.Object && token["errors"] != null)
+                {
+                    var errors = token["errors"] as JObject;
+                    foreach (var prop in errors.Properties())
+                    {
+                        var array = prop.Value as JArray;
+                        if (array != null)
+                        {
+                            foreach (var item in array)
+                            {
+                                ModelState.AddModelError(prop.Name, item.ToString());
+                            }
+                        }
+                    }
+                    return;
+                }
+
+                // If it's ProblemDetails-like { "title": "...", "detail": "..." }
+                if (token.Type == JTokenType.Object && (token["detail"] != null || token["title"] != null))
+                {
+                    var title = token["title"]?.ToString();
+                    var detail = token["detail"]?.ToString();
+                    var message = !string.IsNullOrWhiteSpace(detail) ? detail : title;
+                    ModelState.AddModelError(string.Empty, message + $" (Status {((int)response.StatusCode)})");
+                    return;
+                }
+
+                // If it's an array of strings or objects
+                if (token.Type == JTokenType.Array)
+                {
+                    foreach (var item in token)
+                    {
+                        if (item.Type == JTokenType.String)
+                            ModelState.AddModelError(string.Empty, item.ToString());
+                        else if (item["message"] != null)
+                            ModelState.AddModelError(string.Empty, item["message"].ToString());
+                    }
+                    return;
+                }
+
+                // If it's a simple object with message
+                if (token.Type == JTokenType.Object && token["message"] != null)
+                {
+                    ModelState.AddModelError(string.Empty, token["message"].ToString());
+                    return;
+                }
+
+                // Fallback: add raw content
+                ModelState.AddModelError(string.Empty, content);
+            }
+            catch (JsonReaderException)
+            {
+                // Not JSON, add raw content
+                ModelState.AddModelError(string.Empty, content);
+            }
         }
     }
 }

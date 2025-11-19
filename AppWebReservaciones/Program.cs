@@ -1,4 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using AppWebReservaciones;
+using AppWebReservaciones.Services;
+using AppWebReservaciones.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC + sessions
@@ -26,11 +30,15 @@ builder.Services.AddHttpClient("security", c =>
 builder.Services.AddHttpClient("reservaciones", c =>
     c.BaseAddress = new Uri("http://ApiReservacionesProy.somee.com"));
 
-
-// DI de servicios
+// DI de servicios existentes
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<AppWebReservaciones.Services.IApiClientService, AppWebReservaciones.Services.ApiClientService>();
 builder.Services.AddScoped<AppWebReservaciones.Services.IAuthService, AppWebReservaciones.Services.AuthService>();
+
+// Registrar EmailSettings, EmailService y PdfService
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IPdfService, PdfService>();
 
 var app = builder.Build();
 

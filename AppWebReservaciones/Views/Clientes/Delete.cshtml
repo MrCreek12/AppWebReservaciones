@@ -1,0 +1,46 @@
+@model AppWebReservaciones.Models.Dtos.ClientDto
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Eliminar Cliente</h4>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <p class="alert alert-warning">¿Estás seguro de que deseas eliminar este cliente?</p>
+                
+                <div class="mb-3">
+                    <label class="form-label"><strong>Cédula:</strong></label>
+                    <p>@(string.IsNullOrWhiteSpace(Model.Cedula) ? Model.NationalId : Model.Cedula)</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><strong>Nombre:</strong></label>
+                    <p>@(string.IsNullOrWhiteSpace(Model.Name) ? string.Join(" ", new[] { Model.FirstName, Model.LastName }.Where(s => !string.IsNullOrWhiteSpace(s))) : Model.Name)</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><strong>Email:</strong></label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><strong>Teléfono:</strong></label>
+                    <p>@Model.Phone</p>
+                </div>
+
+                <form asp-action="Delete" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Client_id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                    <a class="btn btn-secondary ms-2" href="@Url.Action("Index")">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

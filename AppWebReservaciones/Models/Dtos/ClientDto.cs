@@ -1,21 +1,31 @@
-﻿namespace AppWebReservaciones.Models.Dtos
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AppWebReservaciones.Models.Dtos
 {
     public class ClientDto
     {
         public int Client_id { get; set; }
 
-        // New properties expected by the API
-        public string NationalId { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
+        // API expected properties - principales
+        [Required(ErrorMessage = "La cédula es obligatoria")]
+        public string NationalId { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        public string FirstName { get; set; } = string.Empty;
+        
+        public string LastName { get; set; } = string.Empty;
 
-        // Backwards-compatible properties (optional)
-        public string Cedula { get; set; }
-        public string Name { get; set; }
+        // Backwards-compatible properties (NO validar aquí, solo para compatibilidad)
+        public string Cedula { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
-        public string Phone { get; set; }
-        public string Email { get; set; }
-        public string Address { get; set; }
+        [Phone(ErrorMessage = "El teléfono debe ser un formato válido")]
+        public string Phone { get; set; } = string.Empty;
+        
+        [EmailAddress(ErrorMessage = "El email debe ser válido")]
+        public string Email { get; set; } = string.Empty;
+        
+        public string Address { get; set; } = string.Empty;
 
         public DateTime RegisterDate { get; set; }
     }

@@ -19,6 +19,11 @@ namespace AppWebReservaciones.Models.ViewModels
         [Range(1, 30)]
         public int Nights { get; set; }
 
+        // Nuevo: número de personas (requerido por la API)
+        [Required]
+        [Range(1, 100, ErrorMessage = "El número de personas debe ser mayor a 0")]
+        public int NumberOfPeople { get; set; } = 1;
+
         [Required]
         public string PaymentMethod { get; set; }
 

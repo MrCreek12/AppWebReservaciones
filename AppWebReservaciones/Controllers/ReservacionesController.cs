@@ -7,6 +7,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Linq;
 using System.Collections.Generic;
+using AppWebReservaciones.Services;
 
 namespace AppWebReservaciones.Controllers
 {
@@ -15,12 +16,16 @@ namespace AppWebReservaciones.Controllers
         private ReservacionesAPI api;
         private HttpClient client;
         private readonly ILogger<ReservacionesController> _logger;
+        private readonly IEmailService _emailService;
+        private readonly IPdfService _pdfService;
 
-        public ReservacionesController(ILogger<ReservacionesController> logger)
+        public ReservacionesController(ILogger<ReservacionesController> logger, IEmailService emailService, IPdfService pdfService)
         {
             api = new ReservacionesAPI();
             client = api.Iniciar();
             _logger = logger;
+            _emailService = emailService;
+            _pdfService = pdfService;
         }
 
         private void NormalizeReservation(ReservationDto r)
@@ -185,6 +190,7 @@ namespace AppWebReservaciones.Controllers
 
             vm.CheckIn = DateTime.Today;
             vm.Nights = 1;
+            vm.NumberOfPeople = 1;
 
             return View(vm);
         }
@@ -287,6 +293,7 @@ namespace AppWebReservaciones.Controllers
                 checkIn = vm.CheckIn,
                 checkOut = vm.CheckIn.AddDays(vm.Nights),
                 nights = vm.Nights,
+                numberOfPeople = vm.NumberOfPeople,
                 paymentMethod = vm.PaymentMethod,
                 checkNumber = vm.CheckNumber,
                 bankName = vm.BankName
@@ -316,7 +323,102 @@ namespace AppWebReservaciones.Controllers
 
             if (res.IsSuccessStatusCode)
             {
-                TempData["Message"] = "Reservación creada correctamente.";
+                // --- GENERAR PDF Y ENVIAR CORREO ---
+                try
+                {
+                    // Aquí deberías obtener los datos completos de la reservación recién creada
+                    // (por ejemplo, llamando a la API para obtener el detalle por ID)
+                    // Suponiendo que la respuesta contiene el ID:
+                    int reservationId = 0;
+                    var obj = Newtonsoft.Json.Linq.JObject.Parse(content);
+                    if (obj["reservation_id"] != null)
+                        reservationId = (int)obj["reservation_id"];
+                    // Si no, deberás ajustar cómo obtienes el ID
+
+                    // Obtener detalles completos de la reservación
+                    ReservationDto reserv = null;
+                    if (reservationId > 0)
+                    {
+                        var respDet = await client.GetAsync($"/api/reservaciones/get/{reservationId}");
+                        if (respDet.IsSuccessStatusCode)
+                        {
+                            var resultado = await respDet.Content.ReadAsStringAsync();
+                            reserv = Newtonsoft.Json.JsonConvert.DeserializeObject<ReservationDto>(resultado);
+                        }
+                    }
+
+                    if (reserv != null && !string.IsNullOrWhiteSpace(clientObj.Email))
+                    {
+                        // Mapear a InvoiceDataDto
+                        var invoiceData = new InvoiceDataDto
+                        {
+                            Company = new CompanyInfo { Name = "BeachSA", Address = "", Phone = "", Email = "", Website = "" },
+                            Client = new ClientInfo
+                            {
+                                Client_id = clientObj.Client_id,
+                                NationalId = clientObj.NationalId,
+                                FirstName = clientObj.FirstName,
+                                LastName = clientObj.LastName,
+                                FullName = clientObj.Name,
+                                Email = clientObj.Email,
+                                Phone = clientObj.Phone,
+                                Address = clientObj.Address
+                            },
+                            Reservation = new ReservationInfo
+                            {
+                                Reservation_id = reserv.Reservation_id,
+                                ReservationDate = reserv.ReservationDate,
+                                CheckIn = reserv.CheckIn,
+                                CheckOut = reserv.CheckOut,
+                                Nights = reserv.Nights,
+                                PackageName = reserv.Package?.Name,
+                                PackageDescription = reserv.Package?.Description,
+                                PackageCategory = "",
+                                PackageBasePrice = reserv.Package?.BasePrice ?? 0
+                            },
+                            Financial = new FinancialBreakdown
+                            {
+                                Subtotal = reserv.Subtotal,
+                                DiscountPercentage = 0, // Ajustar si tienes este dato
+                                DiscountAmount = reserv.Discount,
+                                SubtotalAfterDiscount = reserv.Subtotal - reserv.Discount,
+                                TaxRate = 13, // Ajustar si tienes este dato
+                                TaxAmount = reserv.Tax,
+                                TotalCRC = reserv.TotalCRC,
+                                ExchangeRate = reserv.ExchangeRate,
+                                TotalUSD = reserv.TotalUSD
+                            },
+                            Payment = new PaymentInfo
+                            {
+                                PaymentMethod = reserv.PaymentMethod,
+                                CheckNumber = reserv.CheckNumber,
+                                BankName = reserv.BankName
+                            },
+                            Metadata = new InvoiceMetadata
+                            {
+                                IssueDate = DateTime.Now,
+                                InvoiceNumber = $"R-{reserv.Reservation_id}",
+                                ProcessedByUserId = reserv.User_id
+                            }
+                        };
+
+                        var pdfBytes = _pdfService.GenerateReservationPdf(invoiceData);
+                        var subject = $"Confirmación de reservación #{reserv.Reservation_id}";
+                        var htmlBody = $"<p>Estimado/a {clientObj.Name},<br/>Adjuntamos el comprobante de su reservación.</p>";
+                        await _emailService.SendEmailWithAttachmentAsync(clientObj.Email, subject, htmlBody, pdfBytes, $"Reserva_{reserv.Reservation_id}.pdf");
+                        TempData["Message"] = "Reservación creada y correo enviado correctamente.";
+                    }
+                    else
+                    {
+                        TempData["Message"] = "Reservación creada, pero no se pudo enviar el correo (datos incompletos).";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error al generar PDF o enviar correo");
+                    TempData["Message"] = "Reservación creada, pero ocurrió un error al enviar el correo: " + ex.Message;
+                }
+                // --- FIN PDF Y CORREO ---
                 return RedirectToAction("Index");
             }
 
@@ -429,21 +531,19 @@ namespace AppWebReservaciones.Controllers
 
             HttpResponseMessage response = await client.DeleteAsync($"/api/reservaciones/delete/{id}");
             if (response.IsSuccessStatusCode)
-                return RedirectToAction("Index");
-
-            return NotFound();
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Details(int id)
-        {
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
-
-            ReservationDto reserv = null;
-            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/get/{id}");
-            if (response.IsSuccessStatusCode)
             {
-                var resultado = await response.Content.ReadAsStringAsync();
+                TempData["Message"] = "Reservación eliminada correctamente.";
+                return RedirectToAction("Index");
+            }
+
+            await ProcessErrorResponseAsync(response);
+
+            // Volver a cargar la reservación para mostrar los errores en la vista
+            ReservationDto reserv = null;
+            HttpResponseMessage getResponse = await client.GetAsync($"/api/reservaciones/get/{id}");
+            if (getResponse.IsSuccessStatusCode)
+            {
+                var resultado = await getResponse.Content.ReadAsStringAsync();
                 var trimmed = resultado.TrimStart();
                 if (trimmed.StartsWith("["))
                 {
@@ -464,24 +564,81 @@ namespace AppWebReservaciones.Controllers
 
                     NormalizeReservation(reserv);
                 }
-
-                ViewBag.ApiRaw = resultado;
             }
 
-            return View(reserv);
+            return View("Delete", reserv);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Invoice(int id)
+        private async Task ProcessErrorResponseAsync(HttpResponseMessage response)
         {
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+            string content = await response.Content.ReadAsStringAsync();
 
-            HttpResponseMessage response = await client.GetAsync($"/api/reservaciones/invoice/{id}");
-            if (!response.IsSuccessStatusCode) return NotFound();
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                ModelState.AddModelError(string.Empty, $"Error: {response.ReasonPhrase} (Status {((int)response.StatusCode)})");
+                return;
+            }
 
-            var content = await response.Content.ReadAsStringAsync();
-            ViewBag.Invoice = content;
-            return View();
+            try
+            {
+                var token = Newtonsoft.Json.Linq.JToken.Parse(content);
+
+                // If it's a validation errors object: { "errors": { "Name": ["..."], ... } }
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Object && token["errors"] != null)
+                {
+                    var errors = token["errors"] as Newtonsoft.Json.Linq.JObject;
+                    foreach (var prop in errors.Properties())
+                    {
+                        var array = prop.Value as Newtonsoft.Json.Linq.JArray;
+                        if (array != null)
+                        {
+                            foreach (var item in array)
+                            {
+                                ModelState.AddModelError(prop.Name, item.ToString());
+                            }
+                        }
+                    }
+                    return;
+                }
+
+                // If it's ProblemDetails-like { "title": "...", "detail": "..." }
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Object && (token["detail"] != null || token["title"] != null))
+                {
+                    var title = token["title"]?.ToString();
+                    var detail = token["detail"]?.ToString();
+                    var message = !string.IsNullOrWhiteSpace(detail) ? detail : title;
+                    ModelState.AddModelError(string.Empty, message + $" (Status {((int)response.StatusCode)})");
+                    return;
+                }
+
+                // If it's an array of strings or objects
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                {
+                    foreach (var item in token)
+                    {
+                        if (item.Type == Newtonsoft.Json.Linq.JTokenType.String)
+                            ModelState.AddModelError(string.Empty, item.ToString());
+                        else if (item["message"] != null)
+                            ModelState.AddModelError(string.Empty, item["message"].ToString());
+                    }
+                    return;
+                }
+
+                // If it's a simple object with message
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Object && token["message"] != null)
+                {
+                    ModelState.AddModelError(string.Empty, token["message"].ToString());
+                    return;
+                }
+
+                // Fallback: add raw content
+                ModelState.AddModelError(string.Empty, content);
+            }
+            catch (Newtonsoft.Json.JsonReaderException)
+            {
+                // Not JSON, add raw content
+                ModelState.AddModelError(string.Empty, content);
+            }
         }
 
         private AuthenticationHeaderValue AutorizacionToken()
