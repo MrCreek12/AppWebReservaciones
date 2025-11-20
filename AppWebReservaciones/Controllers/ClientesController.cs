@@ -73,6 +73,7 @@ namespace AppWebReservaciones.Controllers
             }
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index(string buscar)
         {
             client.DefaultRequestHeaders.Authorization = AutorizacionToken();
@@ -86,7 +87,7 @@ namespace AppWebReservaciones.Controllers
             else
             {
                 var q = Uri.EscapeDataString(buscar);
-                response = await client.GetAsync($"/api/clientes/search?pNombre={q}");
+                response = await client.GetAsync($"/api/clientes/search?q={q}");
             }
 
             if (response.IsSuccessStatusCode)
@@ -113,8 +114,9 @@ namespace AppWebReservaciones.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SearchByCedula(string cedula)
+        public async Task<IActionResult> ImportClientByCedula(string cedula)
         {
+            // Este método ya no se usa, pero lo dejamos por compatibilidad
             if (string.IsNullOrWhiteSpace(cedula))
             {
                 return Json(new { success = false, message = "Por favor ingresa una cédula" });
@@ -124,20 +126,27 @@ namespace AppWebReservaciones.Controllers
 
             try
             {
-                // The API defines this endpoint as POST; use POST with empty body
+                // Llamar directamente a import del API
                 var contentReq = new StringContent(string.Empty, System.Text.Encoding.UTF8, "application/json");
                 var response = await client.PostAsync($"/api/clientes/import/{Uri.EscapeDataString(cedula)}", contentReq);
                 var content = await response.Content.ReadAsStringAsync();
 
-                _logger.LogInformation("SearchByCedula response: Status={Status}, Content={Content}", (int)response.StatusCode, content);
+                _logger.LogInformation("ImportClientByCedula response: Status={Status}, Content={Content}", (int)response.StatusCode, content);
 
                 if (response.IsSuccessStatusCode)
                 {
-                    // The API response structure is: { "Mensaje": "...", "Cliente": {...}, "RequiereCompletarDatos": true }
+                    // Parsear la respuesta exitosa del API
                     var responseObj = JsonConvert.DeserializeObject<dynamic>(content);
-                    var clientData = responseObj?.Cliente != null 
-                        ? JsonConvert.DeserializeObject<ClientDto>(responseObj.Cliente.ToString())
-                        : JsonConvert.DeserializeObject<ClientDto>(content);
+                    
+                    ClientDto clientData = null;
+                    try
+                    {
+                        clientData = JsonConvert.DeserializeObject<ClientDto>(responseObj?.Cliente?.ToString() ?? content);
+                    }
+                    catch
+                    {
+                        clientData = JsonConvert.DeserializeObject<ClientDto>(content);
+                    }
 
                     if (clientData == null)
                     {
@@ -145,18 +154,19 @@ namespace AppWebReservaciones.Controllers
                         return Json(new 
                         { 
                             success = false, 
-                            message = "Error: No se pudo extraer la información del cliente",
-                            apiStatus = (int)response.StatusCode,
-                            apiContent = content
+                            message = "Error: No se pudo extraer la información del cliente"
                         });
                     }
 
                     NormalizeClient(clientData);
+                    
+                    // Retornar datos del cliente encontrado para que el usuario complete email, phone y address
                     return Json(new 
                     { 
                         success = true, 
-                        message = "Cliente encontrado",
-                        data = clientData
+                        message = "Cliente encontrado en GoMeta",
+                        data = clientData,
+                        requiresCompletion = true
                     });
                 }
                 else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
@@ -164,230 +174,52 @@ namespace AppWebReservaciones.Controllers
                     return Json(new 
                     { 
                         success = false, 
-                        message = "La cédula no se ha encontrado. ¿Quieres agregar el cliente de forma manual?",
-                        notFound = true,
-                        apiStatus = (int)response.StatusCode,
-                        apiContent = content
+                        message = "La cédula no se encontró en GoMeta. Verifica el número e intenta de nuevo.",
+                        notFound = true
+                    });
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                {
+                    // Probablemente el cliente ya existe
+                    return Json(new 
+                    { 
+                        success = false, 
+                        message = "El cliente ya existe en el sistema",
+                        alreadyExists = true
                     });
                 }
                 else
                 {
-                    _logger.LogWarning("Import by cedula failed. Status: {Status}, Content: {Content}", (int)response.StatusCode, content);
+                    _logger.LogWarning("Import failed. Status: {Status}, Content: {Content}", (int)response.StatusCode, content);
                     return Json(new 
                     { 
                         success = false, 
-                        message = $"Error al consultar la API: {(int)response.StatusCode} - {response.ReasonPhrase}",
-                        apiStatus = (int)response.StatusCode,
-                        apiContent = content
+                        message = $"Error al consultar GoMeta: {response.ReasonPhrase}"
                     });
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error searching client by cedula");
+                _logger.LogError(ex, "Error importing client by cedula");
                 return Json(new 
                 { 
                     success = false, 
-                    message = "Error al buscar la cédula: " + ex.Message,
-                    exception = ex.ToString()
+                    message = "Error al buscar la cédula: " + ex.Message
                 });
             }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ImportFromAPI(string cedula)
+        public async Task<IActionResult> Save(CreateClientViewModel vm, string command)
         {
-            if (string.IsNullOrWhiteSpace(cedula))
+            // Si el usuario hizo clic en "Buscar" en lugar de "Guardar"
+            if (command == "search")
             {
-                return Json(new { success = false, message = "Cédula inválida" });
+                return await SearchClientByCedula(vm.SearchCedula);
             }
 
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
-
-            try
-            {
-                var contentReq = new StringContent(string.Empty, System.Text.Encoding.UTF8, "application/json");
-                var response = await client.PostAsync($"/api/clientes/import/{Uri.EscapeDataString(cedula)}", contentReq);
-                var content = await response.Content.ReadAsStringAsync();
-
-                if (response.IsSuccessStatusCode)
-                {
-                    var clientData = JsonConvert.DeserializeObject<ClientDto>(content);
-
-                    if (clientData == null)
-                    {
-                        _logger.LogWarning("ClientDto is null after deserialization. Response: {Content}", content);
-                        return Json(new 
-                        { 
-                            success = false, 
-                            message = "Error: No se pudo procesar la información del cliente",
-                            errors = new { general = new[] { "La respuesta del servidor no contiene datos válidos" } }
-                        });
-                    }
-
-                    // Normalizar el cliente
-                    NormalizeClient(clientData);
-                    EnsureFirstAndLast(clientData);
-
-                    // Crear el cliente en el sistema
-                    var createResponse = await client.PostAsJsonAsync("/api/clientes/create", clientData);
-                    var createContent = await createResponse.Content.ReadAsStringAsync();
-
-                    if (createResponse.IsSuccessStatusCode)
-                    {
-                        TempData["Message"] = $"Cliente importado correctamente de la API.";
-                        return Json(new { success = true, redirectUrl = Url.Action("Index") });
-                    }
-                    else
-                    {
-                        _logger.LogError("Error creating imported client: {Status} - {Content}", (int)createResponse.StatusCode, createContent);
-                        
-                        // Procesar los errores del API de manera legible
-                        var errorDetails = ExtractApiErrors(createContent, (int)createResponse.StatusCode);
-                        
-                        return Json(new 
-                        { 
-                            success = false, 
-                            message = "Error al guardar el cliente importado",
-                            errors = errorDetails,
-                            apiStatus = (int)createResponse.StatusCode
-                        });
-                    }
-                }
-                else
-                {
-                    _logger.LogWarning("Import from API failed. Status: {Status}, Content: {Content}", (int)response.StatusCode, content);
-                    
-                    // Procesar los errores del API
-                    var errorDetails = ExtractApiErrors(content, (int)response.StatusCode);
-                    
-                    return Json(new 
-                    { 
-                        success = false, 
-                        message = "Error al importar del API",
-                        errors = errorDetails,
-                        apiStatus = (int)response.StatusCode
-                    });
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error importing client from API");
-                return Json(new 
-                { 
-                    success = false, 
-                    message = "Error: " + ex.Message,
-                    errors = new { general = new[] { ex.Message } }
-                });
-            }
-        }
-
-        /// <summary>
-        /// Extrae los errores de la respuesta del API en un formato legible para el frontend
-        /// </summary>
-        private object ExtractApiErrors(string content, int statusCode)
-        {
-            try
-            {
-                var token = JToken.Parse(content);
-
-                // Si es un objeto de errores de validación: { "errors": { "FieldName": ["..."], ... } }
-                if (token.Type == JTokenType.Object && token["errors"] != null)
-                {
-                    var errors = new Dictionary<string, string[]>();
-                    var errorObj = token["errors"] as JObject;
-                    if (errorObj != null)
-                    {
-                        foreach (var prop in errorObj.Properties())
-                        {
-                            var array = prop.Value as JArray;
-                            if (array != null)
-                            {
-                                errors[prop.Name] = array.Select(x => x.ToString()).ToArray();
-                            }
-                        }
-                    }
-                    return errors.Count > 0 ? (object)errors : null;
-                }
-
-                // Si es ProblemDetails-like { "title": "...", "detail": "...", "errors": {...} }
-                if (token.Type == JTokenType.Object)
-                {
-                    var errors = new Dictionary<string, string[]>();
-                    
-                    // Intentar extraer errores anidados
-                    if (token["errors"] != null && token["errors"].Type == JTokenType.Object)
-                    {
-                        var errorObj = token["errors"] as JObject;
-                        if (errorObj != null)
-                        {
-                            foreach (var prop in errorObj.Properties())
-                            {
-                                var array = prop.Value as JArray;
-                                if (array != null)
-                                {
-                                    errors[prop.Name] = array.Select(x => x.ToString()).ToArray();
-                                }
-                                else
-                                {
-                                    errors[prop.Name] = new[] { prop.Value.ToString() };
-                                }
-                            }
-                        }
-                    }
-                    
-                    // Si no hay errores detallados, extraer título y detalle
-                    if (errors.Count == 0)
-                    {
-                        var title = token["title"]?.ToString() ?? "";
-                        var detail = token["detail"]?.ToString() ?? "";
-                        var message = !string.IsNullOrWhiteSpace(detail) ? detail : title;
-                        
-                        if (!string.IsNullOrWhiteSpace(message))
-                        {
-                            errors["general"] = new[] { message };
-                        }
-                        else if (token["message"] != null)
-                        {
-                            errors["general"] = new[] { token["message"].ToString() };
-                        }
-                    }
-                    
-                    return errors.Count > 0 ? (object)errors : null;
-                }
-
-                // Si es un array de strings o mensajes
-                if (token.Type == JTokenType.Array)
-                {
-                    var messages = new List<string>();
-                    foreach (var item in token)
-                    {
-                        if (item.Type == JTokenType.String)
-                            messages.Add(item.ToString());
-                        else if (item["message"] != null)
-                            messages.Add(item["message"].ToString());
-                    }
-                    
-                    if (messages.Count > 0)
-                        return new { general = messages.ToArray() };
-                }
-            }
-            catch (JsonReaderException)
-            {
-                // No es JSON válido, retornar el contenido crudo
-                if (!string.IsNullOrWhiteSpace(content))
-                {
-                    return new { general = new[] { content } };
-                }
-            }
-
-            // Si no se pudo extraer nada, retornar un error genérico
-            return new { general = new[] { $"Error del servidor (Status {statusCode})" } };
-        }
-
-        public async Task<IActionResult> Save(CreateClientViewModel vm)
-        {
+            // Validación normal para guardar
             if (!ModelState.IsValid)
                 return View(vm);
 
@@ -439,6 +271,131 @@ namespace AppWebReservaciones.Controllers
             ModelState.AddModelError(string.Empty, $"No se pudo crear el cliente. Status: {(int)res.StatusCode} - {res.ReasonPhrase}.");
             TempData["ApiError"] = content;
             return View(vm);
+        }
+
+        private async Task<IActionResult> SearchClientByCedula(string cedula)
+        {
+            if (string.IsNullOrWhiteSpace(cedula))
+            {
+                var vmError = new CreateClientViewModel { SearchMessage = "Por favor ingresa una cédula" };
+                return View("Save", vmError);
+            }
+
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            try
+            {
+                // Llamar directamente a import del API
+                var contentReq = new StringContent(string.Empty, System.Text.Encoding.UTF8, "application/json");
+                var response = await client.PostAsync($"/api/clientes/import/{Uri.EscapeDataString(cedula)}", contentReq);
+                var content = await response.Content.ReadAsStringAsync();
+
+                _logger.LogInformation("SearchClientByCedula response: Status={Status}, Content={Content}", (int)response.StatusCode, content);
+
+                var vmResult = new CreateClientViewModel { SearchCedula = cedula };
+
+                if (response.IsSuccessStatusCode)
+                {
+                    // Parsear la respuesta exitosa del API
+                    var responseObj = JsonConvert.DeserializeObject<dynamic>(content);
+                    
+                    ClientDto clientData = null;
+                    try
+                    {
+                        clientData = JsonConvert.DeserializeObject<ClientDto>(responseObj?.Cliente?.ToString() ?? content);
+                    }
+                    catch
+                    {
+                        clientData = JsonConvert.DeserializeObject<ClientDto>(content);
+                    }
+
+                    if (clientData == null)
+                    {
+                        _logger.LogWarning("ClientDto is null after deserialization. Response: {Content}", content);
+                        vmResult.SearchMessage = "Error: No se pudo extraer la información del cliente";
+                        return View("Save", vmResult);
+                    }
+
+                    NormalizeClient(clientData);
+                    
+                    // Guardar mensaje en TempData para mostrar en Index
+                    TempData["SuccessMessage"] = $"¡Cliente encontrado en GoMeta! Se ha creado un nuevo cliente con los datos de {clientData.FirstName} {clientData.LastName}. Por favor, edítalo para completar la información.";
+                    TempData["NewClientName"] = $"{clientData.FirstName} {clientData.LastName}";
+                    TempData["NewClientCedula"] = clientData.NationalId ?? clientData.Cedula ?? cedula;
+
+                    return RedirectToAction("Index");
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    vmResult.SearchMessage = "La cédula no se encontró en GoMeta. Verifica el número e intenta de nuevo.";
+                    return View("Save", vmResult);
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                {
+                    vmResult.SearchMessage = "El cliente ya existe en el sistema";
+                    return View("Save", vmResult);
+                }
+                else
+                {
+                    _logger.LogWarning("Import failed. Status: {Status}, Content: {Content}", (int)response.StatusCode, content);
+                    vmResult.SearchMessage = $"Error al consultar GoMeta: {response.ReasonPhrase}";
+                    return View("Save", vmResult);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error searching client by cedula");
+                var vmError = new CreateClientViewModel { SearchMessage = "Error al buscar la cédula: " + ex.Message };
+                return View("Save", vmError);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveImportedClient(ClientDto clientDto)
+        {
+            // Este método ya no se usa, pero lo dejamos por compatibilidad
+            if (clientDto == null || string.IsNullOrWhiteSpace(clientDto.NationalId))
+            {
+                return Json(new { success = false, message = "Datos inválidos del cliente" });
+            }
+
+            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+
+            try
+            {
+                _logger.LogInformation("Saving imported client: {NationalId}", clientDto.NationalId);
+
+                // Crear el cliente usando el endpoint create del API
+                var res = await client.PostAsJsonAsync("/api/clientes/create", clientDto);
+                var content = await res.Content.ReadAsStringAsync();
+
+                _logger.LogInformation("API response status: {Status}, content: {Content}", (int)res.StatusCode, content);
+
+                if (res.IsSuccessStatusCode)
+                {
+                    TempData["Message"] = "Cliente creado correctamente.";
+                    return Json(new { success = true, redirectUrl = Url.Action("Index") });
+                }
+                else
+                {
+                    _logger.LogError("Error creating client: {Status} - {Content}", (int)res.StatusCode, content);
+                    return Json(new 
+                    { 
+                        success = false, 
+                        message = $"No se pudo guardar el cliente. {res.ReasonPhrase}"
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error saving imported client");
+                return Json(new 
+                { 
+                    success = false, 
+                    message = "Error: " + ex.Message
+                });
+            }
         }
 
         [HttpGet]

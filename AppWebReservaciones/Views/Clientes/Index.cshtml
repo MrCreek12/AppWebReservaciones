@@ -15,6 +15,37 @@
         </a>
     </div>
 
+    <!-- SUCCESS MESSAGE FROM SEARCH -->
+    @if(TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <div class="d-flex align-items-start">
+                <div>
+                    <i class="bi bi-check-circle me-2" style="font-size: 1.2rem;"></i>
+                    <strong>¡Éxito!</strong>
+                    <p class="mb-2">@TempData["SuccessMessage"]</p>
+                    <div class="alert-info p-2 rounded mt-2">
+                        <small>
+                            <i class="bi bi-exclamation-circle"></i> 
+                            <strong>Cliente encontrado:</strong> @TempData["NewClientName"] (Cédula: @TempData["NewClientCedula"])
+                        </small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+    <!-- SUCCESS MESSAGE FROM SAVE -->
+    @if(TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i>
+            <strong>¡Éxito!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     <!-- DEBUG INFO (if any) -->
     @if(ViewBag.ApiRaw != null){
         <div class="alert alert-warning alert-dismissible fade show" role="alert">
@@ -92,5 +123,18 @@
     .table-responsive {
         border-radius: 8px;
         overflow: hidden;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        border-left: 4px solid #28a745;
+    }
+
+    .alert-info {
+        background-color: #d1ecf1 !important;
+        border-color: #bee5eb !important;
+        color: #0c5460 !important;
     }
 </style>

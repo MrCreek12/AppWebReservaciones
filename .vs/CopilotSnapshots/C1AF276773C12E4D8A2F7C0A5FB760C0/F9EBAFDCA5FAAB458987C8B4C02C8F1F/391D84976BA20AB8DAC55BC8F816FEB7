@@ -1,0 +1,541 @@
+﻿@model AppWebReservaciones.Models.ViewModels.CreateClientViewModel
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-person-plus"></i> Nuevo Cliente</h2>
+                <p class="text-muted">Importa un cliente desde GoMeta o agrégalo manualmente</p>
+            </div>
+
+            <!-- TABS -->
+            <ul class="nav nav-tabs nav-fill mb-4" id="clientTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="import-tab" data-bs-toggle="tab" data-bs-target="#import-pane" type="button" role="tab" aria-controls="import-pane" aria-selected="true">
+                        <i class="bi bi-cloud-download"></i> Importar desde GoMeta
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual-pane" type="button" role="tab" aria-controls="manual-pane" aria-selected="false">
+                        <i class="bi bi-pencil-square"></i> Agregar Manual
+                    </button>
+                </li>
+            </ul>
+
+            <!-- TAB CONTENT -->
+            <div class="tab-content">
+                <!-- IMPORTAR DESDE GOMETA TAB -->
+                <div class="tab-pane fade show active" id="import-pane" role="tabpanel" aria-labelledby="import-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- ERROR ALERT -->
+                            <div id="importErrorAlert" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <span id="importErrorMessage"></span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                            <!-- FOUND CLIENT ALERT -->
+                            <div id="foundClientAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                                <i class="bi bi-check-circle"></i>
+                                <strong>¡Cliente encontrado en GoMeta!</strong>
+                                <p class="mt-2 mb-0 text-muted">Completa los datos faltantes para terminar el registro</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                            <!-- STEP 1: BUSCAR CEDULA -->
+                            <div id="step1-search" class="mb-4">
+                                <h5 class="mb-3"><i class="bi bi-1-circle"></i> Buscar por Cédula</h5>
+                                <div class="row">
+                                    <div class="col-md-8 mb-3">
+                                        <label for="cedulaBuscar" class="form-label">
+                                            <i class="bi bi-card-text"></i> Cédula del Cliente
+                                        </label>
+                                        <input type="text" class="form-control" id="cedulaBuscar" placeholder="Ej: 1234567890" />
+                                    </div>
+                                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                                        <button type="button" class="btn btn-primary w-100" id="btnBuscar">
+                                            <i class="bi bi-search"></i> Buscar
+                                        </button>
+                                    </div>
+                                </div>
+                                @Html.AntiForgeryToken()
+                                <!-- LOADING SPINNER -->
+                                <div id="loadingSpinner" class="d-none text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Buscando...</span>
+                                    </div>
+                                    <p class="text-muted mt-2">Buscando en GoMeta...</p>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: COMPLETAR DATOS -->
+                            <div id="step2-complete" class="d-none">
+                                <hr>
+                                <h5 class="mb-3"><i class="bi bi-2-circle"></i> Completar Información</h5>
+                                
+                                <form id="completeForm">
+                                    @Html.AntiForgeryToken()
+                                    
+                                    <!-- Datos obtenidos de GoMeta (editables) -->
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">
+                                                <i class="bi bi-card-text"></i> Cédula
+                                            </label>
+                                            <input type="text" class="form-control" id="importedCedula" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">
+                                                <i class="bi bi-person"></i> Nombre
+                                            </label>
+                                            <input type="text" class="form-control" id="importedFirstName" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">
+                                                <i class="bi bi-person-badge"></i> Apellido
+                                            </label>
+                                            <input type="text" class="form-control" id="importedLastName" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="completeEmail" class="form-label">
+                                                <i class="bi bi-envelope"></i> Email <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="email" class="form-control" id="completeEmail" placeholder="Ej: cliente@correo.com" />
+                                            <small class="text-danger" id="emailError"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="completePhone" class="form-label">
+                                                <i class="bi bi-telephone"></i> Teléfono <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="tel" class="form-control" id="completePhone" placeholder="Ej: +506 1234 5678" />
+                                            <small class="text-danger" id="phoneError"></small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="completeAddress" class="form-label">
+                                                <i class="bi bi-geo-alt"></i> Dirección <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="text" class="form-control" id="completeAddress" placeholder="Dirección del cliente" />
+                                            <small class="text-danger" id="addressError"></small>
+                                        </div>
+                                    </div>
+
+                                    <!-- BUTTONS -->
+                                    <div class="d-flex gap-2 mt-4">
+                                        <button type="button" class="btn btn-success" id="btnGuardarImportado">
+                                            <i class="bi bi-check-circle"></i> Guardar Cliente
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" id="btnNuevaABusqueda">
+                                            <i class="bi bi-arrow-counterclockwise"></i> Nueva Búsqueda
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGREGAR MANUAL TAB -->
+                <div class="tab-pane fade" id="manual-pane" role="tabpanel" aria-labelledby="manual-tab">
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- ERROR ALERTS -->
+                            @if(TempData["ApiError"] != null){
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-exclamation-triangle"></i> @TempData["ApiError"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            }
+
+                            <form asp-action="Save" method="post">
+                                @Html.AntiForgeryToken()
+                                
+                                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                                <!-- ROW 1 -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Cedula" class="form-label">
+                                            <i class="bi bi-card-text"></i> Cédula
+                                        </label>
+                                        <input asp-for="Cedula" class="form-control" placeholder="Ej: 1234567890" />
+                                        <span asp-validation-for="Cedula" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Phone" class="form-label">
+                                            <i class="bi bi-telephone"></i> Teléfono
+                                        </label>
+                                        <input asp-for="Phone" class="form-control" placeholder="Ej: +506 1234 5678" />
+                                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <!-- ROW 2 -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="Name" class="form-label">
+                                            <i class="bi bi-person"></i> Nombre
+                                        </label>
+                                        <input asp-for="Name" class="form-control" placeholder="Nombre completo" />
+                                        <span asp-validation-for="Name" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="LastName" class="form-label">
+                                            <i class="bi bi-person-badge"></i> Apellido
+                                        </label>
+                                        <input asp-for="LastName" class="form-control" placeholder="Apellido" />
+                                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <!-- ROW 3 -->
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label asp-for="Email" class="form-label">
+                                            <i class="bi bi-envelope"></i> Email
+                                        </label>
+                                        <input asp-for="Email" class="form-control" type="email" placeholder="Ej: cliente@correo.com" />
+                                        <span asp-validation-for="Email" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <!-- ROW 4 -->
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label asp-for="Address" class="form-label">
+                                            <i class="bi bi-geo-alt"></i> Dirección
+                                        </label>
+                                        <input asp-for="Address" class="form-control" placeholder="Dirección del cliente" />
+                                        <span asp-validation-for="Address" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <!-- BUTTONS -->
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check-circle"></i> Guardar Cliente
+                                    </button>
+                                    <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                        <i class="bi bi-x-circle"></i> Cancelar
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+
+    .nav-tabs .nav-link {
+        color: var(--text-dark);
+        border-bottom: 2px solid transparent;
+    }
+
+    .nav-tabs .nav-link:hover {
+        border-bottom-color: var(--primary-color);
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: rgba(255, 140, 66, 0.1);
+        border-bottom-color: var(--primary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        cursor: default;
+    }
+</style>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        $(document).ready(function() {
+            console.log('Script iniciado');
+            
+            const $btnBuscar = $('#btnBuscar');
+            const $cedulaBuscar = $('#cedulaBuscar');
+            const $importErrorAlert = $('#importErrorAlert');
+            const $foundClientAlert = $('#foundClientAlert');
+            const $loadingSpinner = $('#loadingSpinner');
+            const $step1Search = $('#step1-search');
+            const $step2Complete = $('#step2-complete');
+            const $btnGuardarImportado = $('#btnGuardarImportado');
+            const $btnNuevaABusqueda = $('#btnNuevaABusqueda');
+
+            let currentClientData = null;
+            let currentCedula = '';
+
+            console.log('Elementos cargados:', {
+                btnBuscar: $btnBuscar.length,
+                cedulaBuscar: $cedulaBuscar.length,
+                importErrorAlert: $importErrorAlert.length
+            });
+
+            // Evento: Buscar cliente
+            $btnBuscar.on('click', function(e) {
+                e.preventDefault();
+                console.log('Botón buscar clickeado');
+                
+                const cedula = $cedulaBuscar.val().trim();
+                console.log('Cédula ingresada:', cedula);
+                
+                if (!cedula) {
+                    showError('Por favor ingresa una cédula');
+                    return;
+                }
+
+                searchAndImportClient(cedula);
+            });
+
+            // Permitir buscar con Enter
+            $cedulaBuscar.on('keypress', function(e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    console.log('Enter presionado');
+                    $btnBuscar.click();
+                }
+            });
+
+            // Función: Buscar e importar cliente
+            function searchAndImportClient(cedula) {
+                console.log('Iniciando búsqueda para cédula:', cedula);
+                
+                currentCedula = cedula;
+                hideAllAlerts();
+                $loadingSpinner.removeClass('d-none');
+                $step2Complete.addClass('d-none');
+
+                const token = $('input[name="__RequestVerificationToken"]').val();
+                console.log('Token CSRF:', token ? 'Encontrado' : 'NO ENCONTRADO');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("ImportClientByCedula", "Clientes")',
+                    data: { cedula: cedula },
+                    headers: {
+                        'X-CSRF-TOKEN': token
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log('Respuesta recibida:', response);
+                        $loadingSpinner.addClass('d-none');
+
+                        if (response.success) {
+                            console.log('Cliente encontrado:', response.data);
+                            currentClientData = response.data;
+                            showClientFoundForm(response.data);
+                            $foundClientAlert.removeClass('d-none');
+                        } else if (response.notFound) {
+                            showError('La cédula no se encontró en GoMeta. Verifica el número e intenta de nuevo.');
+                        } else if (response.alreadyExists) {
+                            showError('El cliente ya existe en el sistema.');
+                        } else {
+                            showError(response.message || 'Error al buscar la cédula');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error AJAX:', status, error, xhr);
+                        console.error('Response Text:', xhr.responseText);
+                        console.error('Response JSON:', xhr.responseJSON);
+                        
+                        $loadingSpinner.addClass('d-none');
+                        
+                        let errorMsg = 'Error al conectar con el servidor: ' + error;
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        } else if (xhr.responseText) {
+                            errorMsg = 'Respuesta del servidor: ' + xhr.responseText;
+                        }
+                        
+                        showError(errorMsg);
+                    }
+                });
+            }
+
+            // Función: Mostrar formulario de completar datos
+            function showClientFoundForm(clientData) {
+                console.log('Mostrando formulario de completado');
+                
+                // Rellenar campos de solo lectura
+                $('#importedCedula').val(clientData.NationalId || clientData.Cedula || '');
+                $('#importedFirstName').val(clientData.FirstName || '');
+                $('#importedLastName').val(clientData.LastName || '');
+
+                // Limpiar campos editables
+                $('#completeEmail').val('');
+                $('#completePhone').val('');
+                $('#completeAddress').val('');
+                clearErrors();
+
+                // Mostrar step 2
+                $step2Complete.removeClass('d-none');
+            }
+
+            // Evento: Guardar cliente importado
+            $btnGuardarImportado.on('click', function(e) {
+                e.preventDefault();
+                console.log('Botón guardar clickeado');
+                
+                if (!validateCompleteForm()) {
+                    return;
+                }
+
+                if (!currentClientData) {
+                    showError('No hay datos del cliente disponibles');
+                    return;
+                }
+
+                saveImportedClient();
+            });
+
+            // Función: Validar formulario de completado
+            function validateCompleteForm() {
+                clearErrors();
+                let isValid = true;
+
+                const email = $('#completeEmail').val().trim();
+                const phone = $('#completePhone').val().trim();
+                const address = $('#completeAddress').val().trim();
+
+                if (!email) {
+                    $('#emailError').text('El email es requerido');
+                    isValid = false;
+                }
+
+                if (!phone) {
+                    $('#phoneError').text('El teléfono es requerido');
+                    isValid = false;
+                }
+
+                if (!address) {
+                    $('#addressError').text('La dirección es requerida');
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
+            // Función: Guardar cliente importado
+            function saveImportedClient() {
+                console.log('Guardando cliente importado');
+                
+                const clientData = {
+                    NationalId: currentClientData.NationalId || currentClientData.Cedula,
+                    FirstName: currentClientData.FirstName || '',
+                    LastName: currentClientData.LastName || '',
+                    Email: $('#completeEmail').val().trim(),
+                    Phone: $('#completePhone').val().trim(),
+                    Address: $('#completeAddress').val().trim()
+                };
+
+                console.log('Datos a enviar:', clientData);
+
+                $loadingSpinner.removeClass('d-none');
+                $step2Complete.addClass('d-none');
+
+                const token = $('input[name="__RequestVerificationToken"]').val();
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("SaveImportedClient", "Clientes")',
+                    data: JSON.stringify(clientData),
+                    contentType: 'application/json',
+                    headers: {
+                        'X-CSRF-TOKEN': token
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log('Respuesta guardado:', response);
+                        $loadingSpinner.addClass('d-none');
+                        
+                        if (response.success) {
+                            console.log('Redirigiendo a:', response.redirectUrl);
+                            window.location.href = response.redirectUrl;
+                        } else {
+                            $step2Complete.removeClass('d-none');
+                            showError(response.message || 'Error al guardar el cliente');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error guardando:', status, error, xhr);
+                        console.error('Response Text:', xhr.responseText);
+                        
+                        $loadingSpinner.addClass('d-none');
+                        $step2Complete.removeClass('d-none');
+                        
+                        let errorMessage = 'Error al guardar el cliente';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        } else if (xhr.responseText) {
+                            errorMessage = xhr.responseText;
+                        }
+                        
+                        showError(errorMessage);
+                    }
+                });
+            }
+
+            // Evento: Nueva búsqueda
+            $btnNuevaABusqueda.on('click', function(e) {
+                e.preventDefault();
+                console.log('Nueva búsqueda');
+                
+                $cedulaBuscar.val('');
+                hideAllAlerts();
+                $step2Complete.addClass('d-none');
+                currentCedula = '';
+                currentClientData = null;
+                clearErrors();
+                $cedulaBuscar.focus();
+            });
+
+            // Funciones auxiliares
+            function hideAllAlerts() {
+                $importErrorAlert.addClass('d-none');
+                $foundClientAlert.addClass('d-none');
+            }
+
+            function clearErrors() {
+                $('#emailError').text('');
+                $('#phoneError').text('');
+                $('#addressError').text('');
+            }
+
+            function showError(message) {
+                console.log('Mostrando error:', message);
+                hideAllAlerts();
+                $('#importErrorMessage').text(message);
+                $importErrorAlert.removeClass('d-none');
+            }
+
+            // Inicializar: enfocar en el campo de cédula
+            $cedulaBuscar.focus();
+        });
+    </script>
+}

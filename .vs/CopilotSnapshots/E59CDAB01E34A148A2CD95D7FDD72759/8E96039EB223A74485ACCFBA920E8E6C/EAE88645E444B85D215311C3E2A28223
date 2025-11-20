@@ -1,0 +1,229 @@
+﻿@model AppWebReservaciones.Models.ViewModels.CreateClientViewModel
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-person-plus"></i> Nuevo Cliente</h2>
+                <p class="text-muted">Importa un cliente desde GoMeta o agrégalo manualmente</p>
+            </div>
+
+            <!-- ERROR/SUCCESS ALERT -->
+            @if(!string.IsNullOrWhiteSpace(Model?.SearchMessage))
+            {
+                @if(Model.ClientFound)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle"></i>
+                        <strong>¡Éxito!</strong> @Model.SearchMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Error:</strong> @Model.SearchMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+            }
+
+            <!-- INFORMACIÓN ENCONTRADA EN GOMETA -->
+            @if(Model?.ClientFound == true)
+            {
+                <div class="card card-gometa mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0"><i class="bi bi-cloud-check"></i> Información Encontrada en GoMeta</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small">
+                                    <i class="bi bi-card-text"></i> Cédula
+                                </label>
+                                <p class="mb-0 fw-bold">@(string.IsNullOrWhiteSpace(Model?.NationalId) ? Model?.Cedula : Model?.NationalId)</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small">
+                                    <i class="bi bi-person"></i> Nombre
+                                </label>
+                                <p class="mb-0 fw-bold">@Model?.Name</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small">
+                                    <i class="bi bi-person-badge"></i> Apellido
+                                </label>
+                                <p class="mb-0 fw-bold">@Model?.LastName</p>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-3 mb-0">
+                            <small><i class="bi bi-info-circle"></i> Completa los campos faltantes en el formulario de abajo.</small>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- UNIFIED FORM -->
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Save" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <!-- BÚSQUEDA POR CÉDULA -->
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="SearchCedula" class="form-label">
+                                    <i class="bi bi-card-text"></i> Cédula del Cliente
+                                </label>
+                                <input type="text" name="SearchCedula" class="form-control" id="SearchCedula" placeholder="Ej: 1234567890" value="@Model?.SearchCedula" />
+                            </div>
+                            <div class="col-md-4 mb-3 d-flex align-items-end">
+                                <button type="submit" name="command" value="search" class="btn btn-primary w-100">
+                                    <i class="bi bi-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- FORMULARIO DE DATOS -->
+                        <hr />
+                        <h5 class="mb-3"><i class="bi bi-pencil-square"></i> Información Completa del Cliente</h5>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Cedula" class="form-label">
+                                    <i class="bi bi-card-text"></i> Cédula
+                                </label>
+                                <input asp-for="Cedula" class="form-control" placeholder="Cédula" />
+                                <span asp-validation-for="Cedula" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Phone" class="form-label">
+                                    <i class="bi bi-telephone"></i> Teléfono <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Phone" class="form-control" placeholder="Ej: +506 1234 5678" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="bi bi-person"></i> Nombre
+                                </label>
+                                <input asp-for="Name" class="form-control" placeholder="Nombre" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label">
+                                    <i class="bi bi-person-badge"></i> Apellido
+                                </label>
+                                <input asp-for="LastName" class="form-control" placeholder="Apellido" />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">
+                                    <i class="bi bi-envelope"></i> Email <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Email" class="form-control" type="email" placeholder="Ej: cliente@correo.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Address" class="form-label">
+                                    <i class="bi bi-geo-alt"></i> Dirección <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Address" class="form-control" placeholder="Dirección del cliente" />
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" name="command" value="save" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Guardar Cliente
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .alert-danger {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+        padding: 1rem;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        border-left: 4px solid #28a745;
+        padding: 1rem;
+    }
+
+    .alert-info {
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+        color: #0c5460;
+        border-left: 4px solid #17a2b8;
+        padding: 0.75rem;
+    }
+
+    .alert i {
+        margin-right: 0.5rem;
+        font-weight: 600;
+    }
+
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+
+    .card-gometa {
+        border: 2px solid #28a745;
+        box-shadow: 0 2px 8px rgba(40, 167, 69, 0.1);
+    }
+
+    .card-gometa .card-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+        border-bottom: 3px solid #28a745;
+    }
+
+    .card-gometa .card-body {
+        background-color: #f8fffe;
+    }
+
+    .card-gometa p {
+        color: #155724;
+        font-size: 0.95rem;
+    }
+</style>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+}

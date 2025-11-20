@@ -1,0 +1,208 @@
+﻿@model AppWebReservaciones.Models.ViewModels.CreateClientViewModel
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-person-plus"></i> Nuevo Cliente</h2>
+                <p class="text-muted">Importa un cliente desde GoMeta o agrégalo manualmente</p>
+            </div>
+
+            <!-- UNIFIED FORM -->
+            <div class="card">
+                <div class="card-body">
+                    <!-- ERROR ALERT -->
+                    <div id="importErrorAlert" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span id="importErrorMessage"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <!-- FOUND CLIENT ALERT -->
+                    <div id="foundClientAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                        <i class="bi bi-check-circle"></i>
+                        <strong>¡Cliente encontrado en GoMeta!</strong>
+                        <p class="mt-2 mb-0 text-muted">Completa los datos faltantes para terminar el registro</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <form id="clientForm" asp-action="Save" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="Cedula" class="form-label">
+                                    <i class="bi bi-card-text"></i> Cédula del Cliente
+                                </label>
+                                <input asp-for="Cedula" class="form-control" id="Cedula" placeholder="Ej: 1234567890" />
+                                <span asp-validation-for="Cedula" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3 d-flex align-items-end">
+                                <button type="button" class="btn btn-primary w-100" id="btnBuscar">
+                                    <i class="bi bi-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                        <div id="loadingSpinner" class="d-none text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Buscando...</span>
+                            </div>
+                            <p class="text-muted mt-2">Buscando en GoMeta...</p>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="bi bi-person"></i> Nombre
+                                </label>
+                                <input asp-for="Name" class="form-control" id="Name" placeholder="Nombre completo" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label">
+                                    <i class="bi bi-person-badge"></i> Apellido
+                                </label>
+                                <input asp-for="LastName" class="form-control" id="LastName" placeholder="Apellido" />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">
+                                    <i class="bi bi-envelope"></i> Email
+                                </label>
+                                <input asp-for="Email" class="form-control" id="Email" type="email" placeholder="Ej: cliente@correo.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Phone" class="form-label">
+                                    <i class="bi bi-telephone"></i> Teléfono
+                                </label>
+                                <input asp-for="Phone" class="form-control" id="Phone" placeholder="Ej: +506 1234 5678" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="Address" class="form-label">
+                                    <i class="bi bi-geo-alt"></i> Dirección
+                                </label>
+                                <input asp-for="Address" class="form-control" id="Address" placeholder="Dirección del cliente" />
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Guardar Cliente
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        $(document).ready(function() {
+            const $btnBuscar = $('#btnBuscar');
+            const $cedula = $('#Cedula');
+            const $importErrorAlert = $('#importErrorAlert');
+            const $foundClientAlert = $('#foundClientAlert');
+            const $loadingSpinner = $('#loadingSpinner');
+            let currentClientData = null;
+
+            $btnBuscar.on('click', function(e) {
+                e.preventDefault();
+                const cedula = $cedula.val().trim();
+                if (!cedula) {
+                    showError('Por favor ingresa una cédula');
+                    return;
+                }
+                searchAndImportClient(cedula);
+            });
+
+            $cedula.on('keypress', function(e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    $btnBuscar.click();
+                }
+            });
+
+            function searchAndImportClient(cedula) {
+                hideAllAlerts();
+                $loadingSpinner.removeClass('d-none');
+                const token = $('input[name="__RequestVerificationToken"]').val();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("ImportClientByCedula", "Clientes")',
+                    data: { cedula: cedula },
+                    headers: {
+                        'X-CSRF-TOKEN': token
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        $loadingSpinner.addClass('d-none');
+                        if (response.success) {
+                            currentClientData = response.data;
+                            $('#Name').val(response.data.FirstName || '');
+                            $('#LastName').val(response.data.LastName || '');
+                            $('#Cedula').val(response.data.NationalId || response.data.Cedula || cedula);
+                            $foundClientAlert.removeClass('d-none');
+                        } else if (response.notFound) {
+                            showError('La cédula no se encontró en GoMeta. Verifica el número e intenta de nuevo.');
+                        } else if (response.alreadyExists) {
+                            showError('El cliente ya existe en el sistema.');
+                        } else {
+                            showError(response.message || 'Error al buscar la cédula');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $loadingSpinner.addClass('d-none');
+                        let errorMsg = 'Error al conectar con el servidor: ' + error;
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        } else if (xhr.responseText) {
+                            errorMsg = 'Respuesta del servidor: ' + xhr.responseText;
+                        }
+                        showError(errorMsg);
+                    }
+                });
+            }
+
+            function hideAllAlerts() {
+                $importErrorAlert.addClass('d-none');
+                $foundClientAlert.addClass('d-none');
+            }
+            function showError(message) {
+                hideAllAlerts();
+                $('#importErrorMessage').text(message);
+                $importErrorAlert.removeClass('d-none');
+            }
+        });
+    </script>
+}
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        cursor: default;
+    }
+</style>

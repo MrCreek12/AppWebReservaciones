@@ -17,5 +17,12 @@ namespace AppWebReservaciones.Models.ViewModels
         public string Email { get; set; }
 
         public string Address { get; set; }
+
+        // Propiedades para el cliente encontrado en GoMeta
+        public string FirstName { get; set; }
+        public string NationalId { get; set; }
+        public bool ClientFound { get; set; }
+        public string SearchCedula { get; set; }
+        public string SearchMessage { get; set; }
     }
 }
