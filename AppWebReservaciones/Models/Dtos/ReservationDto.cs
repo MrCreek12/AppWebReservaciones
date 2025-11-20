@@ -1,4 +1,6 @@
-﻿namespace AppWebReservaciones.Models.Dtos
+﻿using Newtonsoft.Json;
+
+namespace AppWebReservaciones.Models.Dtos
 {
     public class ReservationDto
     {
@@ -28,5 +30,8 @@
         public ClientDto? Client { get; set; }
         public PackageDto? Package { get; set; }
         public List<PaymentDto>? Payments { get; set; }
+
+        [JsonProperty("deposit")]
+        public decimal Prima { get; set; } // Mapeado desde 'deposit' en la base de datos
     }
 }

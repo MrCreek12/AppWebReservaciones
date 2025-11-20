@@ -55,20 +55,37 @@ namespace AppWebReservaciones.Controllers
         public async Task<IActionResult> Save(PackageDto temp)
         {
             if (!ModelState.IsValid)
-                return View(temp);
-
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
-
-            var res = await client.PostAsJsonAsync("/api/paquetes/create", temp);
-
-            if (res.IsSuccessStatusCode)
             {
-                TempData["Message"] = "Paquete creado correctamente.";
-                return RedirectToAction("Index");
+                // Los errores de validación se mostrarán en la vista por asp-validation-summary y asp-validation-for
+                return View(temp);
             }
 
-            await ProcessErrorResponseAsync(res);
-            return View(temp);
+            try
+            {
+                client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+                var res = await client.PostAsJsonAsync("/api/paquetes/create", temp);
+
+                if (res.IsSuccessStatusCode)
+                {
+                    TempData["Message"] = "Paquete creado correctamente.";
+                    return RedirectToAction("Index");
+                }
+
+                // Procesar errores de la API y mostrarlos en la vista
+                await ProcessErrorResponseAsync(res);
+                // Si hay errores, agregarlos a TempData para mostrar en la vista
+                var apiErrors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                if (apiErrors.Any())
+                {
+                    TempData["Error"] = string.Join("<br>", apiErrors);
+                }
+                return View(temp);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al guardar el paquete: {ex.Message}";
+                return View(temp);
+            }
         }
 
         [HttpGet]
@@ -102,19 +119,35 @@ namespace AppWebReservaciones.Controllers
         {
             if (!ModelState.IsValid)
             {
+                // Los errores de validación se mostrarán en la vista por asp-validation-summary y asp-validation-for
                 return View(temp);
             }
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
 
-            var res = await client.PutAsJsonAsync($"/api/paquetes/update/{temp.Package_id}", temp);
-            if (res.IsSuccessStatusCode)
+            try
             {
-                TempData["Message"] = "Paquete actualizado correctamente.";
-                return RedirectToAction("Index");
-            }
+                client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+                var res = await client.PutAsJsonAsync($"/api/paquetes/update/{temp.Package_id}", temp);
 
-            await ProcessErrorResponseAsync(res);
-            return View(temp);
+                if (res.IsSuccessStatusCode)
+                {
+                    TempData["Message"] = "Paquete actualizado correctamente.";
+                    return RedirectToAction("Index");
+                }
+
+                // Procesar errores de la API y mostrarlos en la vista
+                await ProcessErrorResponseAsync(res);
+                var apiErrors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                if (apiErrors.Any())
+                {
+                    TempData["Error"] = string.Join("<br>", apiErrors);
+                }
+                return View(temp);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al actualizar el paquete: {ex.Message}";
+                return View(temp);
+            }
         }
 
         [HttpGet]
@@ -147,13 +180,29 @@ namespace AppWebReservaciones.Controllers
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+            try
+            {
+                client.DefaultRequestHeaders.Authorization = AutorizacionToken();
+                HttpResponseMessage response = await client.DeleteAsync($"/api/paquetes/delete/{id}");
+                if (response.IsSuccessStatusCode)
+                {
+                    TempData["Message"] = "Paquete eliminado correctamente.";
+                    return RedirectToAction("Index");
+                }
 
-            HttpResponseMessage response = await client.DeleteAsync($"/api/paquetes/delete/{id}");
-            if (response.IsSuccessStatusCode)
-                return RedirectToAction("Index");
-
-            return NotFound();
+                await ProcessErrorResponseAsync(response);
+                var apiErrors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                if (apiErrors.Any())
+                {
+                    TempData["Error"] = string.Join("<br>", apiErrors);
+                }
+                return RedirectToAction("Delete", new { id });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al eliminar el paquete: {ex.Message}";
+                return RedirectToAction("Delete", new { id });
+            }
         }
 
         private AuthenticationHeaderValue AutorizacionToken()

@@ -1,0 +1,125 @@
+﻿@model AppWebReservaciones.Models.Dtos.PackageDto
+@{
+    ViewData["Title"] = "Editar Paquete";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-pencil-square"></i> Editar Paquete</h2>
+                <p class="text-muted">Actualiza la información del paquete</p>
+            </div>
+
+            <!-- ERROR/SUCCESS ALERT FROM TEMPDATA -->
+            @if(!string.IsNullOrWhiteSpace(TempData["Message"] as string))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle"></i>
+                    <strong>¡Éxito!</strong> @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if(!string.IsNullOrWhiteSpace(TempData["Error"] as string))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Error:</strong> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- FORM CARD -->
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <input type="hidden" asp-for="Package_id" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <!-- NOMBRE -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">
+                                <i class="bi bi-box-seam"></i> Nombre del Paquete <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- DESCRIPCIÓN -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="bi bi-file-text"></i> Descripción <span class="text-danger">*</span>
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <!-- PRECIO -->
+                        <div class="mb-3">
+                            <label asp-for="BasePrice" class="form-label">
+                                <i class="bi bi-cash-coin"></i> Precio Base ($) <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="BasePrice" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="BasePrice" class="text-danger small"></span>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Guardar Cambios
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}
+
+<style>
+    .alert-danger {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+        padding: 1rem;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        border-left: 4px solid #28a745;
+        padding: 1rem;
+    }
+
+    .alert i {
+        margin-right: 0.5rem;
+        font-weight: 600;
+    }
+
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+
+    .text-danger {
+        color: #dc3545;
+    }
+</style>

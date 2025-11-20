@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AppWebReservaciones")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb00fd50fc12009c50b47a55c022d937c326b1cf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d714fc09ee6be1e9e3250aac980378c2c21d8211")]
 [assembly: System.Reflection.AssemblyProductAttribute("AppWebReservaciones")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AppWebReservaciones")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,235 @@
+﻿@model AppWebReservaciones.Models.Dtos.PackageDto
+@{
+    ViewData["Title"] = "Nuevo Paquete";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-box-seam"></i> Nuevo Paquete</h2>
+                <p class="text-muted">Crea un nuevo paquete de servicios</p>
+            </div>
+
+            <!-- ALERT PLACEHOLDER -->
+            <div id="ajaxAlertPlaceholder"></div>
+
+            <!-- ERROR/SUCCESS ALERT FROM TEMPDATA -->
+            @if(!string.IsNullOrWhiteSpace(TempData["Message"] as string))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle"></i>
+                    <strong>¡Éxito!</strong> @TempData["Message"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if(!string.IsNullOrWhiteSpace(TempData["Error"] as string))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Error:</strong> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- FORM CARD -->
+            <div class="card">
+                <div class="card-body">
+                    <form id="packageForm" asp-action="Save" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none" id="validationSummary"></div>
+
+                        <!-- NOMBRE -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">
+                                <i class="bi bi-box-seam"></i> Nombre del Paquete <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Name" class="form-control" placeholder="Ej: Paquete Romántico" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- DESCRIPCIÓN -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="bi bi-file-text"></i> Descripción <span class="text-danger">*</span>
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe los servicios incluidos en este paquete..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <!-- PRECIO -->
+                        <div class="mb-3">
+                            <label asp-for="BasePrice" class="form-label">
+                                <i class="bi bi-cash-coin"></i> Precio Base ($) <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="BasePrice" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                            <span asp-validation-for="BasePrice" class="text-danger small"></span>
+                            <small class="form-text text-muted">Ingresa el precio en dólares</small>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4">
+                            <button id="submitBtn" type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Guardar Paquete
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .alert-danger {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+        padding: 1rem;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        border-left: 4px solid #28a745;
+        padding: 1rem;
+    }
+
+    .alert i {
+        margin-right: 0.5rem;
+        font-weight: 600;
+    }
+
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+
+    .text-danger {
+        color: #dc3545;
+    }
+</style>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+
+    <script>
+        (function(){
+            const form = document.getElementById('packageForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const alertPlaceholder = document.getElementById('ajaxAlertPlaceholder');
+            const validationSummary = document.getElementById('validationSummary');
+
+            function clearFieldErrors(){
+                const msgElements = form.querySelectorAll('[data-valmsg-for]');
+                msgElements.forEach(el => {
+                    el.innerText = '';
+                    el.classList.remove('field-validation-error');
+                });
+                validationSummary.classList.add('d-none');
+                validationSummary.innerText = '';
+                alertPlaceholder.innerHTML = '';
+            }
+
+            function showAlert(type, title, messages){
+                const cls = type === 'success' ? 'alert-success' : 'alert-danger';
+                const icon = type === 'success' ? 'bi-check-circle' : 'bi-exclamation-triangle';
+                const html = `\n                    <div class="alert ${cls} alert-dismissible fade show" role="alert">\n                        <i class="bi ${icon}"></i> <strong>${title}</strong> ${Array.isArray(messages) ? messages.join('<br/>') : messages}\n                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>\n                    </div>`;
+                alertPlaceholder.innerHTML = html;
+            }
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                clearFieldErrors();
+
+                // gather antiforgery token
+                const tokenInput = form.querySelector('input[name="__RequestVerificationToken"]');
+                const token = tokenInput ? tokenInput.value : null;
+
+                const formData = new FormData(form);
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Guardando...';
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'RequestVerificationToken': token
+                    },
+                    body: formData
+                })
+                .then(async response => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Guardar Paquete';
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data && data.success) {
+                            showAlert('success', '¡Éxito! ', data.message || 'Paquete creado correctamente.');
+                            // redirect to index after a short delay so user sees the message
+                            setTimeout(() => { window.location.href = '@Url.Action("Index")'; }, 1200);
+                        } else {
+                            showAlert('danger', 'Error: ', data && data.message ? data.message : 'Ocurrió un error.');
+                        }
+                        return;
+                    }
+
+                    // Handle non-OK responses
+                    let payload = null;
+                    try { payload = await response.json(); } catch (err) { /* not json */ }
+
+                    if (response.status === 400 && payload) {
+                        // expected { success: false, errors: [...] }
+                        const errors = payload.errors || [];
+                        if (errors.length) {
+                            // map field-specific errors if present
+                            errors.forEach(err => {
+                                // attempt to parse "field: message" format
+                                const parts = err.split(':');
+                                if (parts.length > 1) {
+                                    const field = parts[0].trim();
+                                    const message = parts.slice(1).join(':').trim();
+                                    const el = form.querySelector(`[data-valmsg-for="${field}"]`);
+                                    if (el) {
+                                        el.innerText = message;
+                                        return;
+                                    }
+                                }
+                            });
+
+                            // show summary
+                            validationSummary.classList.remove('d-none');
+                            validationSummary.innerHTML = errors.join('<br/>');
+                        } else {
+                            showAlert('danger', 'Error: ', payload && payload.message ? payload.message : 'Datos inválidos.');
+                        }
+                        return;
+                    }
+
+                    // fallback
+                    showAlert('danger', 'Error: ', payload && payload.errors ? payload.errors.join('<br/>') : 'Ocurrió un error en el servidor.');
+                })
+                .catch(err => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Guardar Paquete';
+                    showAlert('danger', 'Error: ', 'Error al enviar la solicitud: ' + err.message);
+                });
+            });
+        })();
+    </script>
+}

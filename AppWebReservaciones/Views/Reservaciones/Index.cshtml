@@ -1,6 +1,6 @@
-@model List<AppWebReservaciones.Models.Dtos.ReservationDto>
+﻿@model List<AppWebReservaciones.Models.Dtos.ReservationDto>
 @{
-    ViewData["Title"] = "Gesti�n de Reservaciones";
+    ViewData["Title"] = "Gestión de Reservaciones";
 }
 
 <div class="py-4">
@@ -11,7 +11,7 @@
             <p class="text-muted mb-0">Administra todas las reservaciones registradas</p>
         </div>
         <a class="btn btn-primary" href="@Url.Action("Save")">
-            <i class="bi bi-calendar-plus"></i> Nueva Reservaci�n
+            <i class="bi bi-calendar-plus"></i> Nueva Reservación
         </a>
     </div>
 
@@ -35,6 +35,7 @@
                         <th scope="col"><i class="bi bi-box"></i> Paquete</th>
                         <th scope="col"><i class="bi bi-calendar"></i> Check-in</th>
                         <th scope="col"><i class="bi bi-moon"></i> Noches</th>
+                        <th scope="col"><i class="bi bi-cash-coin"></i> Prima</th>
                         <th scope="col"><i class="bi bi-cash-coin"></i> Total</th>
                         <th scope="col" class="text-center">Acciones</th>
                     </tr>
@@ -60,6 +61,9 @@
                             </td>
                             <td>
                                 <span class="badge bg-primary">@r.Nights</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">₡@r.Prima.ToString("N2")</span>
                             </td>
                             <td>
                                 <span class="badge bg-success">$@r.TotalUSD.ToString("F2")</span>
