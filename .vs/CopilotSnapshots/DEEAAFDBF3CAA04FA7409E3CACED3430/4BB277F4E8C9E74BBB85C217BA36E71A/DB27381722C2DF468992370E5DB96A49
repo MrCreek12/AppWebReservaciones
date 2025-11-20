@@ -1,0 +1,228 @@
+﻿@model AppWebReservaciones.Models.Dtos.ReservationDto
+@{
+    ViewData["Title"] = "Editar Reservación";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2 class="mb-1"><i class="bi bi-pencil-square"></i> Editar Reservación</h2>
+                <p class="text-muted">Actualiza los datos de la reservación #@Model.Reservation_id</p>
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle"></i> Datos de la Reservación
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <!-- HIDDEN FIELDS - IMPORTANT: estos datos se necesitan para el API -->
+                        <input type="hidden" asp-for="Reservation_id" />
+                        <input type="hidden" asp-for="Client_id" />
+                        <input type="hidden" asp-for="Package_id" />
+                        <input type="hidden" asp-for="User_id" />
+                        <input type="hidden" asp-for="ReservationDate" />
+                        <input type="hidden" asp-for="Subtotal" />
+                        <input type="hidden" asp-for="Discount" />
+                        <input type="hidden" asp-for="Tax" />
+                        <input type="hidden" asp-for="TotalCRC" />
+                        <input type="hidden" asp-for="TotalUSD" />
+                        <input type="hidden" asp-for="ExchangeRate" />
+
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                        <!-- CLIENT AND PACKAGE INFO (READ-ONLY) -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-person"></i> Cliente
+                                </label>
+                                <div class="bg-light p-3 rounded">
+                                    <p class="mb-1">
+                                        <strong>@(String.IsNullOrWhiteSpace(Model.Client?.Name) ? (Model.Client?.FirstName + " " + Model.Client?.LastName) : Model.Client?.Name)</strong>
+                                    </p>
+                                    <small class="text-muted">Cédula: @(String.IsNullOrWhiteSpace(Model.Client?.Cedula) ? Model.Client?.NationalId : Model.Client?.Cedula)</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-box"></i> Paquete
+                                </label>
+                                <div class="bg-light p-3 rounded">
+                                    <p class="mb-1">
+                                        <strong>@(String.IsNullOrWhiteSpace(Model.Package?.Name) ? Model.Package?.Description : Model.Package?.Name)</strong>
+                                    </p>
+                                    <small class="text-muted">Precio base: $@Model.Package?.BasePrice</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DATE, NIGHTS AND PEOPLE -->
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="CheckIn" class="form-label">
+                                    <i class="bi bi-calendar-check"></i> Fecha Check-in
+                                </label>
+                                <input asp-for="CheckIn" class="form-control" type="date" />
+                                <span asp-validation-for="CheckIn" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Nights" class="form-label">
+                                    <i class="bi bi-moon"></i> Noches
+                                </label>
+                                <input asp-for="Nights" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="Nights" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="CheckOut" class="form-label">
+                                    <i class="bi bi-calendar"></i> Fecha Check-out
+                                </label>
+                                <input class="form-control" type="date" value="@Model.CheckOut.ToString("yyyy-MM-dd")" disabled />
+                                <small class="text-muted">Se calcula automáticamente</small>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="NumberOfPeople" class="form-label">
+                                    <i class="bi bi-people"></i> Personas
+                                </label>
+                                <input asp-for="NumberOfPeople" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="NumberOfPeople" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- PAYMENT FIELDS -->
+                        <hr class="my-4" />
+                        <h5 class="mb-3"><i class="bi bi-credit-card"></i> Información de Pago</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PaymentMethod" class="form-label">
+                                    <i class="bi bi-wallet2"></i> Método de Pago <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="PaymentMethod" class="form-select" id="paymentMethodSelect">
+                                    <option value="Cash">Efectivo</option>
+                                    <option value="Card">Tarjeta</option>
+                                    <option value="Check">Cheque</option>
+                                </select>
+                                <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3" id="chequeFields" style="display:none;">
+                                <label asp-for="CheckNumber" class="form-label">
+                                    <i class="bi bi-receipt"></i> Número de Cheque
+                                </label>
+                                <input asp-for="CheckNumber" class="form-control" />
+                                <span asp-validation-for="CheckNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3 mb-3" id="bankFields" style="display:none;">
+                                <label asp-for="BankName" class="form-label">
+                                    <i class="bi bi-building"></i> Banco
+                                </label>
+                                <input asp-for="BankName" class="form-control" />
+                                <span asp-validation-for="BankName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- PRICING INFO (READ-ONLY) -->
+                        <hr class="my-4" />
+                        <h5 class="mb-3"><i class="bi bi-calculator"></i> Resumen de Precios</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label text-muted small">Subtotal</label>
+                                <p class="h6">$@Model.Subtotal.ToString("F2")</p>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label text-muted small">Descuento</label>
+                                <p class="h6">-$@Model.Discount.ToString("F2")</p>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label text-muted small">Impuesto</label>
+                                <p class="h6">$@Model.Tax.ToString("F2")</p>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label text-muted small">Total USD</label>
+                                <p class="h6"><span class="badge bg-success">$@Model.TotalUSD.ToString("F2")</span></p>
+                            </div>
+                        </div>
+
+                        <!-- EXISTING PAYMENTS INFO -->
+                        @if (Model.Payments != null && Model.Payments.Any())
+                        {
+                            <hr class="my-4" />
+                            <h5 class="mb-3"><i class="bi bi-receipt-cutoff"></i> Pagos Registrados</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ul class="list-group">
+                                        @foreach(var p in Model.Payments)
+                                        {
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <strong>@p.Method</strong>
+                                                    @if (!string.IsNullOrWhiteSpace(p.CheckNumber))
+                                                    {
+                                                        <small class="text-muted"> - Cheque: @p.CheckNumber</small>
+                                                    }
+                                                    @if (!string.IsNullOrWhiteSpace(p.BankName))
+                                                    {
+                                                        <small class="text-muted"> (@p.BankName)</small>
+                                                    }
+                                                </div>
+                                                <span class="badge bg-success">$@p.Amount.ToString("F2")</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2 mt-4 pt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Guardar Cambios
+                            </button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var paymentSelect = document.getElementById('paymentMethodSelect');
+            var chequeFields = document.getElementById('chequeFields');
+            var bankFields = document.getElementById('bankFields');
+            function toggleChequeFields() {
+                var show = paymentSelect.value === 'Check';
+                chequeFields.style.display = show ? '' : 'none';
+                bankFields.style.display = show ? '' : 'none';
+            }
+            paymentSelect.addEventListener('change', toggleChequeFields);
+            toggleChequeFields(); // inicializa
+        });
+    </script>
+}
+
+<style>
+    .btn-outline-secondary {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: var(--light-bg);
+        border-color: var(--text-dark);
+        color: var(--text-dark);
+    }
+</style>

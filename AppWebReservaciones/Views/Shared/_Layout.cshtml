@@ -23,13 +23,14 @@
             </button>
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")"><i class="bi bi-house-door"></i> Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Clientes")"><i class="bi bi-people"></i> Clientes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Paquetes")"><i class="bi bi-box"></i> Paquetes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Reservaciones")"><i class="bi bi-calendar-check"></i> Reservaciones</a></li>
+                    
 
                     @if (User?.Identity?.IsAuthenticated == true)
                     {
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")"><i class="bi bi-house-door"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Clientes")"><i class="bi bi-people"></i> Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Paquetes")"><i class="bi bi-box"></i> Paquetes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Reservaciones")"><i class="bi bi-calendar-check"></i> Reservaciones</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-person-circle"></i> @User.Identity.Name

@@ -46,15 +46,6 @@
         </div>
     }
 
-    <!-- DEBUG INFO (if any) -->
-    @if(ViewBag.ApiRaw != null){
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-            <i class="bi bi-exclamation-triangle"></i> <strong>Debug Info:</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            <pre style="max-height:200px; overflow:auto; background:#f8f9fa; padding:10px; margin-top:10px;">@ViewBag.ApiRaw</pre>
-        </div>
-    }
-
     <!-- CLIENTS TABLE -->
     @if(Model != null && Model.Any())
     {

@@ -133,12 +133,16 @@
                                 <label asp-for="PaymentMethod" class="form-label">
                                     <i class="bi bi-wallet2"></i> Método
                                 </label>
-                                <input asp-for="PaymentMethod" class="form-control" placeholder="Ej: Tarjeta, Transferencia, Efectivo" />
+                                <select asp-for="PaymentMethod" class="form-select" id="paymentMethodSelect">
+                                    <option value="Cash">Efectivo</option>
+                                    <option value="Card">Tarjeta</option>
+                                    <option value="Check">Cheque</option>
+                                </select>
                                 <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
                             </div>
                         </div>
 
-                        <div class="row">
+                        <div class="row" id="chequeFields" style="display:none;">
                             <div class="col-md-6 mb-3">
                                 <label asp-for="CheckNumber" class="form-label">
                                     <i class="bi bi-receipt"></i> Número de Cheque
@@ -171,4 +175,17 @@
     </div>
 </div>
 
-@section Scripts{<partial name="_ValidationScriptsPartial"/>}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var paymentSelect = document.getElementById('paymentMethodSelect');
+            var chequeFields = document.getElementById('chequeFields');
+            function toggleChequeFields() {
+                chequeFields.style.display = paymentSelect.value === 'Check' ? '' : 'none';
+            }
+            paymentSelect.addEventListener('change', toggleChequeFields);
+            toggleChequeFields(); // inicializa
+        });
+    </script>
+}

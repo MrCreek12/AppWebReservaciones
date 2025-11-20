@@ -103,17 +103,21 @@
                                 <label asp-for="PaymentMethod" class="form-label">
                                     <i class="bi bi-wallet2"></i> Método de Pago <span class="text-danger">*</span>
                                 </label>
-                                <input asp-for="PaymentMethod" class="form-control" placeholder="Ej: Tarjeta, Transferencia, Efectivo" />
+                                <select asp-for="PaymentMethod" class="form-select" id="paymentMethodSelect">
+                                    <option value="Cash">Efectivo</option>
+                                    <option value="Card">Tarjeta</option>
+                                    <option value="Check">Cheque</option>
+                                </select>
                                 <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-md-3 mb-3" id="chequeFields" style="display:none;">
                                 <label asp-for="CheckNumber" class="form-label">
                                     <i class="bi bi-receipt"></i> Número de Cheque
                                 </label>
                                 <input asp-for="CheckNumber" class="form-control" />
                                 <span asp-validation-for="CheckNumber" class="text-danger small"></span>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-md-3 mb-3" id="bankFields" style="display:none;">
                                 <label asp-for="BankName" class="form-label">
                                     <i class="bi bi-building"></i> Banco
                                 </label>
@@ -192,7 +196,23 @@
     </div>
 </div>
 
-@section Scripts{<partial name="_ValidationScriptsPartial"/>}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var paymentSelect = document.getElementById('paymentMethodSelect');
+            var chequeFields = document.getElementById('chequeFields');
+            var bankFields = document.getElementById('bankFields');
+            function toggleChequeFields() {
+                var show = paymentSelect.value === 'Check';
+                chequeFields.style.display = show ? '' : 'none';
+                bankFields.style.display = show ? '' : 'none';
+            }
+            paymentSelect.addEventListener('change', toggleChequeFields);
+            toggleChequeFields(); // inicializa
+        });
+    </script>
+}
 
 <style>
     .btn-outline-secondary {

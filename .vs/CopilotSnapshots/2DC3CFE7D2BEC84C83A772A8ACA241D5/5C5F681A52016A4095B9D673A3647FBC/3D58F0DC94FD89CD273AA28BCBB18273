@@ -1,0 +1,131 @@
+﻿@model List<AppWebReservaciones.Models.Dtos.ClientDto>
+@{
+    ViewData["Title"] = "Gestión de Clientes";
+}
+
+<div class="py-4">
+    <!-- HEADER SECTION -->
+    <div class="section-header mb-4">
+        <div>
+            <h2 class="mb-0"><i class="bi bi-people"></i> Clientes</h2>
+            <p class="text-muted mb-0">Gestiona todos tus clientes registrados en el sistema</p>
+        </div>
+        <a class="btn btn-primary" href="@Url.Action("Save")">
+            <i class="bi bi-person-plus"></i> Nuevo Cliente
+        </a>
+    </div>
+
+    <!-- SUCCESS MESSAGE FROM SEARCH -->
+    @if(TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <div class="d-flex align-items-start">
+                <div>
+                    <i class="bi bi-check-circle me-2" style="font-size: 1.2rem;"></i>
+                    <strong>¡Éxito!</strong>
+                    <p class="mb-2">@TempData["SuccessMessage"]</p>
+                    <div class="alert-info p-2 rounded mt-2">
+                        <small>
+                            <i class="bi bi-exclamation-circle"></i> 
+                            <strong>Cliente encontrado:</strong> @TempData["NewClientName"] (Cédula: @TempData["NewClientCedula"])
+                        </small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+    <!-- SUCCESS MESSAGE FROM SAVE -->
+    @if(TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i>
+            <strong>¡Éxito!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- CLIENTS TABLE -->
+    @if(Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col"><i class="bi bi-card-text"></i> Cédula</th>
+                        <th scope="col"><i class="bi bi-person"></i> Nombre</th>
+                        <th scope="col"><i class="bi bi-telephone"></i> Teléfono</th>
+                        <th scope="col"><i class="bi bi-envelope"></i> Email</th>
+                        <th scope="col"><i class="bi bi-geo-alt"></i> Dirección</th>
+                        <th scope="col" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var c in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark">@(String.IsNullOrWhiteSpace(c.Cedula) ? c.NationalId : c.Cedula)</span>
+                            </td>
+                            <td>
+                                <strong>@(String.IsNullOrWhiteSpace(c.Name) ? string.Join(" ", new[]{c.FirstName, c.LastName}.Where(s=>!string.IsNullOrWhiteSpace(s))) : c.Name)</strong>
+                            </td>
+                            <td>@c.Phone</td>
+                            <td>
+                                <small class="text-muted">@c.Email</small>
+                            </td>
+                            <td>
+                                <small class="text-muted">@c.Address</small>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = c.Client_id })" title="Ver detalles">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = c.Client_id })" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = c.Client_id })" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5" role="alert">
+            <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+            <p class="mt-3 mb-0">No hay clientes registrados. <a href="@Url.Action("Save")">Crear el primero</a></p>
+        </div>
+    }
+</div>
+
+<style>
+    .btn-group .btn {
+        margin: 0 2px;
+    }
+
+    .table-responsive {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+        border-left: 4px solid #28a745;
+    }
+
+    .alert-info {
+        background-color: #d1ecf1 !important;
+        border-color: #bee5eb !important;
+        color: #0c5460 !important;
+    }
+</style>

@@ -15,15 +15,6 @@
         </a>
     </div>
 
-    <!-- DEBUG INFO (if any) -->
-    @if(ViewBag.ApiRaw != null){
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-            <i class="bi bi-exclamation-triangle"></i> <strong>Debug Info:</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            <pre style="max-height:200px; overflow:auto; background:#f8f9fa; padding:10px; margin-top:10px;">@ViewBag.ApiRaw</pre>
-        </div>
-    }
-
     <!-- RESERVATIONS TABLE -->
     @if(Model != null && Model.Any())
     {
@@ -70,17 +61,11 @@
                             </td>
                             <td class="text-center">
                                 <div class="btn-group" role="group">
-                                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = r.Reservation_id })" title="Ver detalles">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
                                     <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = r.Reservation_id })" title="Editar">
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                     <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = r.Reservation_id })" title="Eliminar">
                                         <i class="bi bi-trash"></i>
-                                    </a>
-                                    <a class="btn btn-sm btn-secondary" href="@Url.Action("Invoice", new { id = r.Reservation_id })" title="Ver factura">
-                                        <i class="bi bi-file-earmark-pdf"></i>
                                     </a>
                                 </div>
                             </td>

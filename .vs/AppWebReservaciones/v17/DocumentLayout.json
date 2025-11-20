@@ -3,6 +3,26 @@
   "WorkspaceRootPath": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\models\\dtos\\reservationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\models\\dtos\\reservationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -39,10 +59,6 @@
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -53,10 +69,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\services\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -83,20 +95,12 @@
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\models\\dtos\\reservationcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\auth\\debuguserinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\auth\\debuguserinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\models\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\models\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\models\\reservacionesapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\models\\reservacionesapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -195,10 +199,6 @@
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\reservaciones\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|c:\\users\\usuario\\onedrive - universidad de costa rica\\escritorio\\appwebreservaciones\\appwebreservaciones\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{F75F1FBD-0752-4AF2-9416-FA0FF8DDA9C3}|AppWebReservaciones\\AppWebReservaciones.csproj|solutionrelative:appwebreservaciones\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -249,20 +249,153 @@
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Save.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
+              "RelativeToolTip": "AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAApwFkAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T23:38:00.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "InvoiceDataDto.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
+              "RelativeToolTip": "AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T15:40:10.752Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ClientesController.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\ClientesController.cs",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\ClientesController.cs",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\ClientesController.cs",
+              "RelativeToolTip": "AppWebReservaciones\\Controllers\\ClientesController.cs",
+              "ViewState": "AgIAAGwCAAAAAAAAAAArwHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T20:02:00.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PaquetesController.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\PaquetesController.cs",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\PaquetesController.cs",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\PaquetesController.cs",
+              "RelativeToolTip": "AppWebReservaciones\\Controllers\\PaquetesController.cs",
+              "ViewState": "AgIAACQBAAAAAAAAAAArwD8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T20:02:25.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Save.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
+              "RelativeToolTip": "AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAApwJgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T20:14:55.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ReservationDto.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
+              "RelativeToolTip": "AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAmwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T19:35:07.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "AppWebReservaciones\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T20:16:55.072Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABkAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T20:14:14.371Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\appsettings.json",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\appsettings.json",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\appsettings.json",
+              "RelativeToolTip": "AppWebReservaciones\\appsettings.json",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-18T18:54:36.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
               "$type": "Bookmark",
               "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
-              "Title": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\PACKAGES_IMPLEMENTATION_SUMMARY.md",
-              "RelativeDocumentMoniker": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\PACKAGES_IMPLEMENTATION_SUMMARY.md",
-              "RelativeToolTip": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-11-20T00:40:48.75Z",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Program.cs",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Program.cs",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Program.cs",
+              "RelativeToolTip": "AppWebReservaciones\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T17:03:49.662Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "AppWebReservaciones\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-20T01:53:37.011Z",
               "EditorCaption": ""
             },
             {
@@ -275,91 +408,20 @@
               "RelativeToolTip": "DEBUGGING_GUIDE.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAFoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-11-19T23:43:25.173Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Save.cshtml",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
-              "RelativeToolTip": "AppWebReservaciones\\Views\\Clientes\\Save.cshtml",
-              "ViewState": "AgIAAEYAAAAAAAAAAAApwFkAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T23:38:00.137Z",
+              "WhenOpened": "2025-11-19T23:43:25.173Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "InvoiceDataDto.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
-              "RelativeToolTip": "AppWebReservaciones\\Models\\Dtos\\InvoiceDataDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T15:40:10.752Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ClientesController.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\ClientesController.cs",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\ClientesController.cs",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\ClientesController.cs",
-              "RelativeToolTip": "AppWebReservaciones\\Controllers\\ClientesController.cs",
-              "ViewState": "AgIAAGwCAAAAAAAAAAArwHEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T20:02:00.253Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "PaquetesController.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\PaquetesController.cs",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\PaquetesController.cs",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\PaquetesController.cs",
-              "RelativeToolTip": "AppWebReservaciones\\Controllers\\PaquetesController.cs",
-              "ViewState": "AgIAACQBAAAAAAAAAAArwD8BAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T20:02:25.727Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Save.cshtml",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
-              "RelativeToolTip": "AppWebReservaciones\\Views\\Paquetes\\Save.cshtml",
-              "ViewState": "AgIAABYAAAAAAAAAAAApwJgAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:14:55.16Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ReservationDto.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
-              "RelativeToolTip": "AppWebReservaciones\\Models\\Dtos\\ReservationDto.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T19:35:07.168Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+              "DocumentIndex": 55,
+              "Title": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
+              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\PACKAGES_IMPLEMENTATION_SUMMARY.md",
+              "RelativeDocumentMoniker": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
+              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\PACKAGES_IMPLEMENTATION_SUMMARY.md",
+              "RelativeToolTip": "PACKAGES_IMPLEMENTATION_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-11-20T00:40:48.75Z"
             },
             {
               "$type": "Document",
@@ -387,19 +449,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Index.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Clientes\\Index.cshtml",
               "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Index.cshtml",
               "RelativeToolTip": "AppWebReservaciones\\Views\\Clientes\\Index.cshtml",
-              "ViewState": "AgIAAGsAAAAAAAAAAAApwIsAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAIAAAAAAAAAAAIBJwIIAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:14:26.502Z"
+              "WhenOpened": "2025-11-18T20:14:26.502Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Edit.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Clientes\\Edit.cshtml",
@@ -411,19 +474,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\appsettings.json",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\appsettings.json",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\appsettings.json",
-              "RelativeToolTip": "AppWebReservaciones\\appsettings.json",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-11-18T18:54:36.095Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 14,
               "Title": "ReservacionesController.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\ReservacionesController.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\ReservacionesController.cs",
@@ -435,7 +486,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 12,
               "Title": "ClientDto.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ClientDto.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\ClientDto.cs",
@@ -447,7 +498,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "EmailSettings.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\EmailSettings.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\EmailSettings.cs",
@@ -459,7 +510,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "IEmailService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\IEmailService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\IEmailService.cs",
@@ -479,12 +530,11 @@
               "RelativeToolTip": "AppWebReservaciones\\Views\\Paquetes\\Delete.cshtml",
               "ViewState": "AgIAAHcAAAAAAAAAAIBJwHkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T18:22:38.162Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-19T18:22:38.162Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 13,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\AuthController.cs",
@@ -496,7 +546,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "EmailService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\EmailService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\EmailService.cs",
@@ -508,7 +558,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "IPdfService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\IPdfService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\IPdfService.cs",
@@ -532,7 +582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "PdfService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\PdfService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\PdfService.cs",
@@ -544,7 +594,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 16,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\appsettings.Development.json",
               "RelativeDocumentMoniker": "AppWebReservaciones\\appsettings.Development.json",
@@ -556,31 +606,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "DebugUserInfo.cshtml",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Auth\\DebugUserInfo.cshtml",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Auth\\DebugUserInfo.cshtml",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Auth\\DebugUserInfo.cshtml",
-              "RelativeToolTip": "AppWebReservaciones\\Views\\Auth\\DebugUserInfo.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAQwCEAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T03:30:11.579Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Program.cs",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Program.cs",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Program.cs",
-              "RelativeToolTip": "AppWebReservaciones\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T17:03:49.662Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Controllers\\HomeController.cs",
@@ -592,7 +618,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "SecurityAPI.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\SecurityAPI.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\SecurityAPI.cs",
@@ -604,7 +630,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 24,
               "Title": "ReservacionesAPI.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ReservacionesAPI.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ReservacionesAPI.cs",
@@ -616,7 +642,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "ReservationCreateDto.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\ReservationCreateDto.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\ReservationCreateDto.cs",
@@ -628,19 +654,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "AppWebReservaciones\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAGgAAAAAAAAAAIBJwGoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:14:14.371Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Auth\\Login.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Auth\\Login.cshtml",
@@ -652,7 +666,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 23,
               "Title": "UserDto.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\UserDto.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\UserDto.cs",
@@ -664,7 +678,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Clientes\\Details.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Clientes\\Details.cshtml",
@@ -676,7 +690,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Index.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Paquetes\\Index.cshtml",
@@ -684,12 +698,11 @@
               "RelativeToolTip": "AppWebReservaciones\\Views\\Paquetes\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAxwFAAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:14:50.797Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-18T20:14:50.797Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Edit.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Paquetes\\Edit.cshtml",
@@ -697,12 +710,11 @@
               "RelativeToolTip": "AppWebReservaciones\\Views\\Paquetes\\Edit.cshtml",
               "ViewState": "AgIAAJAAAAAAAAAAAIBJwJIAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:14:59.881Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-18T20:14:59.881Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Paquetes\\Details.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Paquetes\\Details.cshtml",
@@ -714,15 +726,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Edit.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Reservaciones\\Edit.cshtml",
               "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Edit.cshtml",
               "RelativeToolTip": "AppWebReservaciones\\Views\\Reservaciones\\Edit.cshtml",
-              "ViewState": "AgIAAM0AAAAAAAAAAIBJwM8AAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAOEAAAAAAAAAAIBJwOMAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:16:46.397Z"
+              "WhenOpened": "2025-11-18T20:16:46.397Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -739,18 +752,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 48,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "AppWebReservaciones\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAKwAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:16:55.072Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Details.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Reservaciones\\Details.cshtml",
@@ -762,32 +763,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 46,
               "Title": "Save.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Save.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Reservaciones\\Save.cshtml",
               "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Save.cshtml",
               "RelativeToolTip": "AppWebReservaciones\\Views\\Reservaciones\\Save.cshtml",
-              "ViewState": "AgIAAKsAAAAAAAAAAIBJwK0AAAA9AAAAAAAAAA==",
+              "ViewState": "AgIAALwAAAAAAAAAAIBJwL4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-18T20:15:18.975Z"
+              "WhenOpened": "2025-11-18T20:15:18.975Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Index.cshtml",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Views\\Reservaciones\\Index.cshtml",
               "ToolTip": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Views\\Reservaciones\\Index.cshtml",
               "RelativeToolTip": "AppWebReservaciones\\Views\\Reservaciones\\Index.cshtml",
-              "ViewState": "AgIAAGwAAAAAAAAAAIBJwG4AAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAF0AAAAAAAAAAIBJwF8AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-11-18T20:15:10.582Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "PaymentDto.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\PaymentDto.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\PaymentDto.cs",
@@ -799,7 +801,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "PackageDto.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\Dtos\\PackageDto.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\Dtos\\PackageDto.cs",
@@ -807,12 +809,11 @@
               "RelativeToolTip": "AppWebReservaciones\\Models\\Dtos\\PackageDto.cs",
               "ViewState": "AgIAABIAAAAAAAAAAEBUwBUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T19:33:39.306Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-18T19:33:39.306Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "ApiClientService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\ApiClientService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\ApiClientService.cs",
@@ -824,7 +825,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "PackageListViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\PackageListViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\PackageListViewModel.cs",
@@ -836,7 +837,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "CreateClientViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\CreateClientViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\CreateClientViewModel.cs",
@@ -848,7 +849,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "CreateReservationViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\CreateReservationViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\CreateReservationViewModel.cs",
@@ -860,7 +861,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\LoginViewModel.cs",
@@ -872,7 +873,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 35,
               "Title": "SearchClientViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\SearchClientViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\SearchClientViewModel.cs",
@@ -884,7 +885,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 36,
               "Title": "ReservationSummaryViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ViewModels\\ReservationSummaryViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ViewModels\\ReservationSummaryViewModel.cs",
@@ -896,7 +897,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 37,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\AuthService.cs",
@@ -908,7 +909,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "IAuthService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\IAuthService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\IAuthService.cs",
@@ -920,7 +921,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "ErrorViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Models\\ErrorViewModel.cs",
@@ -932,7 +933,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "IApiClientService.cs",
               "DocumentMoniker": "C:\\Users\\Usuario\\OneDrive - Universidad de Costa Rica\\Escritorio\\AppWebReservaciones\\AppWebReservaciones\\Services\\IApiClientService.cs",
               "RelativeDocumentMoniker": "AppWebReservaciones\\Services\\IApiClientService.cs",
